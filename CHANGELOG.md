@@ -5,6 +5,8 @@
 ## 2026-12-19 — Копия: поддомен, Installatron, защита копии
 - Создан поддомен `dev.profcosmetica.by` (своя папка) с паролем на папку. profcosmetica импортирована в Installatron (HostFly.Приложения) — автообновления WordPress, плагинов и тем выключены, автобэкапов в Installatron нет.
 - Сниппет `dev-copy-guard` (файлом в mu-plugins копии): блокирует письма и внешние HTTP-запросы, пока не убраны SMTP, Telegram, bePaid и фиды profcosmetica.
+- Клон сделан Installatron'ом с новой базой `profcos1_rxi41` (не Staging). В копии: запрет индексации, «Скоро открытие», Jetpack деактивирован при включённой защите. Пароль WordPress в копии не принимался — вход через Installatron «login».
+- Открыто: сторож темы пишет «виджеты сброшены» (widget_block: 0) — проверить, не повредил ли клон сериализованные настройки; пункты 3–6 чек-листа.
 - Файлы: `snippets/dev-copy-guard.php`, `docs/plan.md`, `docs/site.md`.
 
 ## 2026-12-18 — Хостинг: hostfly вместо WordPress.com Business
