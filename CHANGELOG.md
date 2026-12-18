@@ -2,6 +2,11 @@
 
 Новые записи — сверху. Формат: `## ГГГГ-ММ-ДД — заголовок`, 3–5 строк: что сделано, зачем, файлы. Подробности о сайте — в `docs/site.md`, не здесь.
 
+## 2026-12-19 — Копия: поддомен, Installatron, защита копии
+- Создан поддомен `dev.profcosmetica.by` (своя папка) с паролем на папку. profcosmetica импортирована в Installatron (HostFly.Приложения) — автообновления WordPress, плагинов и тем выключены, автобэкапов в Installatron нет.
+- Сниппет `dev-copy-guard` (файлом в mu-plugins копии): блокирует письма и внешние HTTP-запросы, пока не убраны SMTP, Telegram, bePaid и фиды profcosmetica.
+- Файлы: `snippets/dev-copy-guard.php`, `docs/plan.md`, `docs/site.md`.
+
 ## 2026-12-18 — Хостинг: hostfly вместо WordPress.com Business
 - Решение от 25.11 «WordPress.com Business + Duplicate» пересмотрено: profcosmetica около 10.12 переехала на hostfly.by. Duplicate на WordPress.com скопировал бы версию до переезда. Один хостинг на оба сайта — одни настройки и уже известные проблемы; вопрос о хостинге в США отпадает.
 - План: купить тариф hostfly (на новое юрлицо, если можно), специалист копирует profcosmetica на временный адрес. В этап 1 добавлены уроки переезда (cron, 403 для Gmail, jQuery и Autoptimize, бэкапы). Файлы: `docs/plan.md`, `docs/site.md`.

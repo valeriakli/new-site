@@ -24,6 +24,7 @@ _(пока нет)_
 
 | Сниппет | Что делает | Статус |
 |---|---|---|
+| [dev-copy-guard](../snippets/dev-copy-guard.php) | Копия без писем и внешних запросов; файлом в mu-plugins копии | готов; ставить сразу после клонирования, снять к этапу 5 |
 | [prof-filter-cat-order](../snippets/prof-filter-cat-order.php) | Порядок категорий верхнего уровня в фильтре WOOF | готов |
 | [prof-filter-cats-api](../snippets/prof-filter-cats-api.php) | REST-дерево категорий для скрипта фильтра | готов |
 | [prof-woof-settings](../snippets/prof-woof-settings.php) | Настройки WOOF: пустые варианты, подкатегории | готов |
