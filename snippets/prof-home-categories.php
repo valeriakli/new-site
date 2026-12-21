@@ -11,8 +11,9 @@
  *                Про «спрятанные БАДы» в коде ничего нет (на 2026-11-15 категорий БАД на сайте нет).
  * Где активен:   фронтенд, где стоит шорткод (главная); AJAX wp_ajax(_nopriv)_get_subcategories (запасной).
  * Зависимости:   WooCommerce (product_cat, миниатюры категорий).
- * Источник:      profcosmetica/snippets/prof-home-categories.php — код без изменений; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
- * Обновлён:      2026-11-25
+ * Источник:      profcosmetica/snippets/prof-home-categories.php — код без изменений, кроме цветов; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
+ * Цвета:        2026-12-21 — палитра нового сайта (docs/design.md): акцент #F792C3 только фоном и рамкой, текст #393939 (в т.ч. на розовых кнопках).
+ * Обновлён:      2026-12-21
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -86,14 +87,14 @@ function product_categories_with_subcategories() {
     ?>
 
    <style>
-    .cat-cube { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; border: 2px solid #eee; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+    .cat-cube { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; border: 2px solid #F7F7F7; border-radius: 12px; background: #F7F7F7; cursor: pointer; transition: 0.3s; }
     @media (min-width: 999px) {
-        .cat-cube.active { border-color: #763576; background: #f9f3fb; }
+        .cat-cube.active { border-color: #F792C3; background: rgba(255,198,229,.35); }
     }
     .cat-cube .cat-icon { width: 60px; height: 60px; margin-bottom: 8px; }
     .cat-cube .cat-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .spinner { display: flex; justify-content: center; align-items: center; padding: 20px; }
-    .spinner:after { content: ""; width: 24px; height: 24px; border: 3px solid #ccc; border-top-color: #333; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .spinner:after { content: ""; width: 24px; height: 24px; border: 3px solid #F7F7F7; border-top-color: #F792C3; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Модалка */
@@ -102,7 +103,7 @@ function product_categories_with_subcategories() {
     .modal-close { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; }
     /* Обёртка списка не должна влиять на раскладку: кнопки остаются прямыми «детьми» контейнера с отступами */
     .subcat-list:not([hidden]) { display: contents; }
-    .cat-capsule { display: block; padding: 10px; text-decoration: none; color: #333; }
+    .cat-capsule { display: block; padding: 10px; text-decoration: none; color: #393939; }
     .cat-capsule .arrow { float: right; }
 
     /* Мобилка: 3 квадратика в ряд */

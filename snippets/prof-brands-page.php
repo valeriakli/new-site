@@ -32,8 +32,9 @@
  *                категории верхнего уровня face, hair-care, body-care, for-man и категория sales;
  *                WOOF (адрес фильтра swoof/product_cat-sales/).
  *                Выключить сниппет — вернётся стандартный вывод Perfect Brands.
- * Источник:      profcosmetica/snippets/prof-brands-page.php — код без изменений; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
- * Обновлён:      2026-11-25
+ * Источник:      profcosmetica/snippets/prof-brands-page.php — код без изменений, кроме цветов; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
+ * Цвета:        2026-12-21 — палитра нового сайта (docs/design.md): акцент #F792C3 только фоном и рамкой, текст #393939 (в т.ч. на розовых кнопках).
+ * Обновлён:      2026-12-21
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -283,31 +284,31 @@ function prof_brands_page_shortcode() {
 .e-con:has([data-prof-brands]){max-height:none!important}
 /* Шапка Blocksy закреплена поверх страницы без отступа под неё: на телефоне и планшете она срезала заголовок «Бренды» */
 @media (max-width:767px){.e-con:has([data-prof-brands]){padding-top:28px!important}}
-.prof-brands{--pb-accent:var(--color-2,#8250ab);--pb-text:var(--color-4,#1a1a1a);--pb-muted:#6b6b6b;--pb-line:#e6e1ec;margin:0 auto;max-width:1200px}
+.prof-brands{--pb-accent:#F792C3;--pb-sale:#BDEFBE;--pb-text:#393939;--pb-muted:#767676;--pb-line:#E5E5E5;margin:0 auto;max-width:1200px}
 .prof-brands__tools{display:flex;flex-direction:column;gap:18px;margin-bottom:8px}
 .prof-brands__search input{width:100%;max-width:420px;height:44px;padding:0 14px;border:1px solid var(--pb-line);border-radius:22px;font-size:15px;background:#fff;color:var(--pb-text)}
-.prof-brands__search input:focus{outline:none;border-color:var(--pb-accent);box-shadow:0 0 0 3px rgba(130,80,171,.15)}
+.prof-brands__search input:focus{outline:none;border-color:var(--pb-accent);box-shadow:0 0 0 3px rgba(247,146,195,.25)}
 .prof-brands__chips,.prof-brands__letters{display:flex;flex-wrap:wrap;gap:10px 6px}
 .prof-brands .prof-brands__chip,.prof-brands .prof-brands__letter{min-height:34px;padding:0 14px;border:1px solid var(--pb-line);border-radius:17px;background:#fff;color:var(--pb-text);font-size:14px;font-weight:500;line-height:1;cursor:pointer;max-width:none;transition:background-color .2s,border-color .2s,color .2s}
 .prof-brands .prof-brands__letter{min-width:34px;padding:0 8px;font-size:13px}
-.prof-brands .prof-brands__chip:hover,.prof-brands .prof-brands__letter:hover{border-color:var(--pb-accent);color:var(--pb-accent)}
-.prof-brands .prof-brands__chip.is-active,.prof-brands .prof-brands__letter.is-active{background:var(--pb-accent);border-color:var(--pb-accent);color:#fff}
-.prof-brands .prof-brands__chip--sale:not(.is-active){border-color:#e7b5c4;color:#b23a5c}
+.prof-brands .prof-brands__chip:hover,.prof-brands .prof-brands__letter:hover{border-color:var(--pb-accent);color:var(--pb-text)}
+.prof-brands .prof-brands__chip.is-active,.prof-brands .prof-brands__letter.is-active{background:var(--pb-accent);border-color:var(--pb-accent);color:var(--pb-text)}
+.prof-brands .prof-brands__chip--sale:not(.is-active){border-color:var(--pb-sale);background:var(--pb-sale);color:var(--pb-text)}
 .prof-brands__status{margin:6px 0 14px;font-size:13px;color:var(--pb-muted);min-height:1em}
 .prof-brands__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
 .prof-brands__item{margin:0;padding:0}
 .prof-brands__item[hidden]{display:none}
-.prof-brands__card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:18px 12px 14px;background:#fff;border:1px solid var(--pb-line);border-radius:12px;box-shadow:0 1px 5px var(--theme-palette-color-5,rgba(0,0,0,.08));text-align:center;text-decoration:none;color:var(--pb-text);transition:transform .25s,box-shadow .25s}
-.prof-brands__card:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(0,0,0,.13);color:var(--pb-text)}
+.prof-brands__card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:18px 12px 14px;background:#fff;border:1px solid var(--pb-line);border-radius:12px;box-shadow:0 1px 5px rgba(0,0,0,.06);text-align:center;text-decoration:none;color:var(--pb-text);transition:transform .25s,box-shadow .25s}
+.prof-brands__card:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(0,0,0,.10);border-color:var(--pb-accent);color:var(--pb-text)}
 .prof-brands__logo{display:flex;align-items:center;justify-content:center;width:100%;height:96px;margin-bottom:4px}
 .prof-brands__logo img{max-width:120px;max-height:96px;width:auto;height:auto;object-fit:contain}
-.prof-brands__noimg{font-size:18px;font-weight:700;color:var(--pb-accent)}
+.prof-brands__noimg{font-size:18px;font-weight:700;color:var(--pb-text)}
 .prof-brands__name{font-weight:600;font-size:15px;line-height:1.25}
-.prof-brands__card:hover .prof-brands__name{color:var(--pb-accent)}
+.prof-brands__card:hover .prof-brands__name{text-decoration:underline;text-decoration-color:var(--pb-accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .prof-brands__meta{font-size:12.5px;color:var(--pb-muted);line-height:1.3}
-.prof-brands__badge{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:10px;background:#fbe9ef;color:#b23a5c;font-size:11px;font-weight:600;line-height:1.2}
+.prof-brands__badge{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:10px;background:var(--pb-sale);color:var(--pb-text);font-size:11px;font-weight:600;line-height:1.2}
 .prof-brands__empty{padding:30px 0;text-align:center;color:var(--pb-muted)}
-.prof-brands .prof-brands__reset{background:none;border:0;padding:0;color:var(--pb-accent);text-decoration:underline;cursor:pointer;font:inherit;max-width:none}
+.prof-brands .prof-brands__reset{background:none;border:0;padding:0;color:var(--pb-text);text-decoration:underline;text-decoration-color:var(--pb-accent);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;font:inherit;max-width:none}
 @media (max-width:768px){
 .prof-brands__grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .prof-brands__logo{height:72px}

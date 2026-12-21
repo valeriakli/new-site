@@ -59,7 +59,7 @@ _(пока нет)_
 | [prof-cart-guard](../snippets/prof-cart-guard.php) | Защита корзины от ботов: чёрный список стран, лимит добавлений не из BY | готов |
 | [prof-menu-brands](../snippets/prof-menu-brands.php) | Подменю всех брендов под «Бренды» | готов |
 | [prof-product-brand](../snippets/prof-product-brand.php) | Строка «Бренд, страна» на странице товара | готов |
-| [prof-brands-page](../snippets/prof-brands-page.php) | Страница /brands/: поиск, буквы, фильтры | готов; цвета — заменить |
-| [prof-home-categories](../snippets/prof-home-categories.php) | Категории на главной, подкатегории по клику | готов; цвета — заменить |
-| [prof-catalog-search](../snippets/prof-catalog-search.php) | Поиск внутри текущего каталога | готов; цвета — заменить |
+| [prof-brands-page](../snippets/prof-brands-page.php) | Страница /brands/: поиск, буквы, фильтры | готов, цвета новые; на копии не проверен |
+| [prof-home-categories](../snippets/prof-home-categories.php) | Категории на главной, подкатегории по клику | готов, цвета новые; на копии не проверен |
+| [prof-catalog-search](../snippets/prof-catalog-search.php) | Поиск внутри текущего каталога | готов, цвета новые; на копии не проверен |
 | [prof-delivery-info](../snippets/prof-delivery-info.php) | Блок «Доставка и оплата»: вкладка товара, под товарами в категориях, шорткод | готов, вынесен из prof-multiregion; тексты и адрес самовывоза — уточнить у Оли |

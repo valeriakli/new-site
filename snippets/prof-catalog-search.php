@@ -11,8 +11,9 @@
  * Зависимости:   WooCommerce, тема Blocksy (кнопки перебиваются !important).
  * Где проверено: на profcosmetica 2026-11-15: «маска» — 96 в каталоге, 78 в «Уход за лицом», 11 у Angiopharm;
  *                несуществующее слово — «товары не найдены». На новом сайте ещё не проверен.
- * Источник:      profcosmetica/snippets/prof-catalog-search.php — код без изменений; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
- * Обновлён:      2026-11-25
+ * Источник:      profcosmetica/snippets/prof-catalog-search.php — код без изменений, кроме цветов; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
+ * Цвета:        2026-12-21 — палитра нового сайта (docs/design.md): акцент #F792C3 только фоном и рамкой, текст #393939 (в т.ч. на розовых кнопках).
+ * Обновлён:      2026-12-21
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -61,8 +62,9 @@ add_action( 'woocommerce_product_query', function ( $q ) {
 add_action( 'wp_head', function () { ?>
     <style>
         .pc-shop-search{
-            --pc-accent:#8652ad;
-            --pc-accent-hover:#6e3f93;
+            --pc-accent:#F792C3;
+            --pc-accent-hover:#F47DB6;
+            --pc-text:#393939;
             margin:0 0 32px;width:100%;max-width:100%;box-sizing:border-box;
         }
         .pc-shop-search__row{display:flex;gap:12px;align-items:center}
@@ -71,16 +73,16 @@ add_action( 'wp_head', function () { ?>
         .pc-shop-search__field input[type=search]{
             width:100%;height:48px;margin:0;
             padding:0 52px 0 22px;
-            border:1px solid #333;border-radius:999px;
-            background:#fff;color:#333;font-size:15px;
+            border:1px solid #393939;border-radius:999px;
+            background:#fff;color:var(--pc-text);font-size:15px;
             box-shadow:none;outline:none;
             -webkit-appearance:none;appearance:none;
             transition:border-color .2s, box-shadow .2s;
         }
-        .pc-shop-search__field input[type=search]::placeholder{color:#888;opacity:1}
+        .pc-shop-search__field input[type=search]::placeholder{color:#767676;opacity:1}
         .pc-shop-search__field input[type=search]:focus{
             border-color:var(--pc-accent);
-            box-shadow:0 0 0 3px rgba(134,82,173,.15);
+            box-shadow:0 0 0 3px rgba(247,146,195,.25);
         }
         .pc-shop-search__field input[type=search]::-webkit-search-cancel-button{display:none}
 
@@ -97,9 +99,9 @@ add_action( 'wp_head', function () { ?>
             display:flex;align-items:center;justify-content:center;
             background:transparent !important;border:0 !important;border-radius:50%;
             box-shadow:none !important;
-            color:#555 !important;cursor:pointer;
+            color:var(--pc-text) !important;cursor:pointer;
         }
-        .pc-shop-search .pc-shop-search__icon:hover{color:var(--pc-accent) !important;background:rgba(134,82,173,.08) !important}
+        .pc-shop-search .pc-shop-search__icon:hover{color:var(--pc-text) !important;background:rgba(247,146,195,.2) !important}
 
         /* Кнопка «Найти» справа */
         .pc-shop-search .pc-shop-search__submit,
@@ -114,11 +116,11 @@ add_action( 'wp_head', function () { ?>
             font-size:15px;font-weight:600;line-height:1;cursor:pointer;
             transition:background .2s;
         }
-        .pc-shop-search .pc-shop-search__submit{background:var(--pc-accent) !important;color:#fff !important}
+        .pc-shop-search .pc-shop-search__submit{background:var(--pc-accent) !important;color:var(--pc-text) !important}
         .pc-shop-search .pc-shop-search__submit:hover{background:var(--pc-accent-hover) !important}
 
-        .pc-shop-search__reset{display:inline-block;margin:10px 0 0 22px;font-size:13px;color:#888}
-        .pc-shop-search__reset:hover{color:var(--pc-accent)}
+        .pc-shop-search__reset{display:inline-block;margin:10px 0 0 22px;font-size:13px;color:#767676}
+        .pc-shop-search__reset:hover{color:var(--pc-text);text-decoration:underline;text-decoration-color:var(--pc-accent)}
 
         /* Мобильные: без кнопки «Найти», поиск по лупе или Enter */
         @media (max-width:689px){
