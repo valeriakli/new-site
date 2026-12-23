@@ -2,6 +2,12 @@
 
 Новые записи — сверху. Формат: `## ГГГГ-ММ-ДД — заголовок`, 3–5 строк: что сделано, зачем, файлы. Подробности о сайте — в `docs/site.md`, не здесь.
 
+## 2026-12-23 — Копия: чек-лист «первые 15 минут» выполнен
+- Выключены WP Mail SMTP, оба Telegram-плагина, bePaid (ключи стёрты), Google for WooCommerce, XML for Google Merchant Center, Y4YM, Site Kit, PixelYourSite; сниппеты сертификатов, фидов, Google Ads, пикселя Facebook, gtag.js и Яндекс.Метрики.
+- Удалены cron-задачи фидов (`xfgmc_*`, `y4ym_*`) и задачи `gla/*` в Action Scheduler. WP-Cron на копии выключен (`DISABLE_WP_CRON`), задачи стояли с 18–19.12, но Action Scheduler запускается из админки: Google for WooCommerce пересоздавал задачи, пока был включён.
+- WPCode на копии нет — весь код в Code Snippets. Сниппеты, которых не было в перечне (Метрика, gtag.js, кнопка связи), — в `docs/snippets-migration.md`, раздел 7.
+- Осталось: проверить виджеты, затем этап 2. Файлы: `docs/plan.md`, `docs/site.md`, `docs/snippets-migration.md`.
+
 ## 2026-12-21 — Новая палитра в трёх сниппетах
 - В `prof-brands-page`, `prof-home-categories`, `prof-catalog-search` фиолетовые цвета profcosmetica заменены палитрой из `docs/design.md`.
 - Розовый `#F792C3` — только фон и рамки (кнопки, активные фильтры и категория, фокус поля); текст везде `#393939`, наведение на ссылки — розовое подчёркивание. Бейдж и фильтр «Есть акции» — зелёный `#BDEFBE`, как «sale» в макете.

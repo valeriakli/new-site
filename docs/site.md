@@ -4,7 +4,7 @@
 
 ## Статус
 - **Копия создана 2026-12-19:** `dev.profcosmetica.by` на хостинге profcosmetica (hostfly, cPanel), своя база `profcos1_rxi41`, пароль на папку, защита `dev-copy-guard` в mu-plugins. Вход в админку — через Installatron → копия dev → «login». Своего домена, названия и аккаунта hostfly пока нет.
-- Идёт чек-лист «первые 15 минут» ([plan.md](plan.md)): сделаны индексация, «Скоро открытие», Jetpack отключён. Дальше — пункты 3–6 и проверка виджетов (сторож темы: widget_block: 0).
+- Чек-лист «первые 15 минут» ([plan.md](plan.md)) выполнен 2026-12-23: почта, Telegram, bePaid, фиды, Google for WooCommerce, аналитика и счётчики на копии выключены. Весь свой код — в Code Snippets (WPCode нет). Дальше — проверка виджетов (сторож темы: widget_block: 0), затем этап 2.
 - Дизайн: палитра и шрифт Manrope утверждены — [design.md](design.md).
 
 ## Напоминания
