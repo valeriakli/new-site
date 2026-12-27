@@ -2,6 +2,9 @@
 
 Новые записи — сверху. Формат: `## ГГГГ-ММ-ДД — заголовок`, 3–5 строк: что сделано, зачем, файлы. Подробности о сайте — в `docs/site.md`, не здесь.
 
+## 2026-12-27 — prof-cart-guard: русское сообщение вместо «Unavailable.»
+- Та же правка, что на profcosmetica (там покупательницы с iPhone получали «Unavailable.», вероятно из-за VPN / «Частного узла iCloud»): сообщение по-русски с подсказкой отключить VPN, страна по IP кешируется 2 часа вместо суток. Файлы: `snippets/prof-cart-guard.php`.
+
 ## 2026-12-23 — Копия: чек-лист «первые 15 минут» выполнен
 - Выключены WP Mail SMTP, оба Telegram-плагина, bePaid (ключи стёрты), Google for WooCommerce, XML for Google Merchant Center, Y4YM, Site Kit, PixelYourSite; сниппеты сертификатов, фидов, Google Ads, пикселя Facebook, gtag.js и Яндекс.Метрики.
 - Удалены cron-задачи фидов (`xfgmc_*`, `y4ym_*`) и задачи `gla/*` в Action Scheduler. WP-Cron на копии выключен (`DISABLE_WP_CRON`), задачи стояли с 18–19.12, но Action Scheduler запускается из админки: Google for WooCommerce пересоздавал задачи, пока был включён.

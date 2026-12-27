@@ -8,12 +8,13 @@
  *                (блочные корзина/оформление), классическое и блочное оформление заказа.
  *                Заменяет блокировку всего сайта плагином IP2Location Country Blocker, который отключал кеш страниц.
  *                Проверка страны: /?prof_geo_test=pc7319 — показывает, какую страну видит сайт (для диагностики).
+ *                Сообщение при блокировке — по-русски, с подсказкой отключить VPN / «Частный узел iCloud» (было «Unavailable.»).
  * Где активен:   woocommerce_add_to_cart_validation (10, 20), woocommerce_store_api_validate_add_to_cart,
  *                woocommerce_after_checkout_validation, woocommerce_store_api_checkout_update_order_from_request,
  *                template_redirect (только тестовый адрес).
  * Зависимости:   WooCommerce (WC_Geolocation). Заменяет старый сниппет «запрет корзины для США + лимит».
  * Источник:      profcosmetica/snippets/prof-cart-guard.php — без лимита остаются только посетители из BY (было BY / RU / GE).
- * Обновлён:      2026-11-25
+ * Обновлён:      2026-12-27
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,12 +26,21 @@ function prof_cart_guard_blocked_countries() {
 	return array( 'US' );
 }
 
+/**
+ * Сообщение при блокировке по стране. Чаще всего так блокируются свои покупатели с VPN или
+ * «Частным узлом iCloud» (Safari на iPhone): их IP определяется как американский.
+ */
+function prof_cart_guard_blocked_msg( $checkout = false ) {
+	$what = $checkout ? "оформить заказ" : "добавить товар в корзину";
+	return "Не удалось " . $what . ". Если у вас включён VPN или «Частный узел iCloud», отключите его и попробуйте снова.";
+}
+
 /** IP посетителя (с учётом прокси WP.com). */
 function prof_cart_guard_ip() {
 	return class_exists( 'WC_Geolocation' ) ? (string) WC_Geolocation::get_ip_address() : '';
 }
 
-/** Страна посетителя; результат кешируется на сутки, чтобы не определять заново при каждом действии. */
+/** Страна посетителя; результат кешируется на 2 часа (ошибочное US для IP не держится целые сутки). */
 function prof_cart_guard_country( $ip = null ) {
 	if ( ! class_exists( 'WC_Geolocation' ) ) {
 		return '';
@@ -46,7 +56,7 @@ function prof_cart_guard_country( $ip = null ) {
 	}
 	$geo     = WC_Geolocation::geolocate_ip( $ip, false, true );
 	$country = ! empty( $geo['country'] ) ? strtoupper( $geo['country'] ) : '';
-	set_transient( $key, $country, DAY_IN_SECONDS );
+	set_transient( $key, $country, 2 * HOUR_IN_SECONDS );
 	return $country;
 }
 
@@ -112,7 +122,7 @@ add_filter(
 	'woocommerce_add_to_cart_validation',
 	static function ( $passed ) {
 		if ( $passed && prof_cart_guard_is_blocked() ) {
-			wc_add_notice( 'Unavailable.', 'error' );
+			wc_add_notice( prof_cart_guard_blocked_msg(), 'error' );
 			return false;
 		}
 		return $passed;
@@ -136,7 +146,7 @@ add_action(
 	'woocommerce_store_api_validate_add_to_cart',
 	static function () {
 		if ( prof_cart_guard_is_blocked() ) {
-			prof_cart_guard_store_api_error( 'prof_cart_blocked', 'Unavailable.' );
+			prof_cart_guard_store_api_error( 'prof_cart_blocked', prof_cart_guard_blocked_msg() );
 		}
 		if ( prof_cart_guard_rate_limited() ) {
 			prof_cart_guard_store_api_error( 'prof_cart_rate_limited', prof_cart_guard_limit_msg() );
@@ -149,7 +159,7 @@ add_action(
 	'woocommerce_after_checkout_validation',
 	static function ( $data, $errors ) {
 		if ( prof_cart_guard_is_blocked() ) {
-			$errors->add( 'prof_checkout_blocked', 'Unavailable.' );
+			$errors->add( 'prof_checkout_blocked', prof_cart_guard_blocked_msg( true ) );
 		}
 	},
 	10,
@@ -161,7 +171,7 @@ add_action(
 	'woocommerce_store_api_checkout_update_order_from_request',
 	static function () {
 		if ( prof_cart_guard_is_blocked() ) {
-			prof_cart_guard_store_api_error( 'prof_checkout_blocked', 'Unavailable.' );
+			prof_cart_guard_store_api_error( 'prof_checkout_blocked', prof_cart_guard_blocked_msg( true ) );
 		}
 	}
 );
