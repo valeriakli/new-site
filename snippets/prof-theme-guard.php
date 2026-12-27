@@ -1,6 +1,6 @@
 <?php
 /**
- * Название:      prof-theme-guard (на сайте — «Сторож настроек темы»)
+ * Название:      prof-theme-guard v3 (на сайте — «Сторож настроек темы»)
  * Что делает:    Охраняет настройки, которые 16–23.11.2026 были затёрты неизвестным кодом:
  *                theme_mods_<активная тема> (шапка, футер, цвета, шрифты, привязка меню), widget_block
  *                (содержимое виджетов) и sidebars_widgets (какие виджеты в каких областях).
@@ -15,16 +15,33 @@
  *                   (опции prof_tg_snap_*, без автозагрузки; список — prof_tg_index).
  *                3) Тревога: красная плашка в админке, если настройки темы / виджеты выглядят сброшенными или
  *                   меню шапки не привязано; жёлтая — если есть непросмотренные инциденты за 7 дней.
- *                Страница «Инструменты → Сторож темы»: состояние, копии с кнопкой «Вернуть», инциденты.
+ *                4) v2 — ЗАЩИТА: запись, после которой в настройках темы / виджетах остаётся меньше минимума
+ *                   (тема < 20 параметров, виджетов < 10, в областях < 3) или меньше половины последней
+ *                   здоровой копии, НЕ пропускается (фильтр pre_update_option) и пишется инцидентом «blocked»
+ *                   со стеком (например, если код WordPress или плагина пытается записать вместо настроек
+ *                   один custom_css_post_id — так выглядели сбросы 23.11 и 29.11). Если большое уменьшение
+ *                   нужно на самом деле (сброс темы, удаление многих виджетов) — кнопка «Разрешить на 15 минут».
+ *                5) v3 — АВТОВОЗВРАТ: если настройки темы / виджеты / области всё же сброшены (меньше минимума,
+ *                   например прямым SQL, импортом базы через WP-CLI — как 29.11), сброшенные опции сами
+ *                   возвращаются из последней здоровой копии; перед этим сохраняется копия «перед автовозвратом»,
+ *                   пишется инцидент «auto-restore». Проверка на каждом запросе к PHP (wp_loaded; опции уже
+ *                   в памяти, без запросов к БД) и раз в час (WP-Cron prof_tg_hourly). Не больше 6 раз в сутки,
+ *                   дальше — инцидент «auto-stop». Пока действует «Разрешить на 15 минут», автовозврат выключен;
+ *                   чтобы сбросить тему насовсем, сниппет нужно выключить.
+ *                Страница «Инструменты → Сторож темы»: состояние, защита, копии с кнопкой «Вернуть», инциденты.
  *                При возврате текущее значение сначала сохраняется отдельной копией; после возврата
  *                сбрасываются транзиент шрифтов Blocksy и кеш шорткодов prof-shortcode-cache.
- *                Не ловит прямые SQL-запросы мимо update_option (их покажет только ежедневная проверка).
- * Где активен:   везде (нужен и на фронтенде / в cron / REST, чтобы поймать запись): хуки update_option,
- *                add_option, delete_option; init (планирование cron); admin_init, admin_menu, admin_notices.
+ *                Не блокирует прямые SQL-запросы, add_option и delete_option (их пишет в инциденты,
+ *                а последствия исправляет автовозврат).
+ * Где активен:   везде (нужен и на фронтенде / в cron / REST, чтобы поймать запись): фильтр pre_update_option,
+ *                хуки update_option, add_option, delete_option; wp_loaded (автовозврат); init (планирование
+ *                cron prof_tg_daily и prof_tg_hourly); admin_init,
+ *                admin_menu, admin_notices.
  * Зависимости:   Blocksy (имя меню шапки menu_1); WooCommerce — только для журнала (иначе error_log).
  *                Использует prof_sc_bump_version() из prof-shortcode-cache, если есть.
- * Источник:      profcosmetica/snippets/prof-theme-guard.php — перенесён без изменений кода, кроме отмеченного.
- * Обновлён:      2026-11-25
+ * Где проверено: dev.profcosmetica.by — работает (v3), 27.12.2026 показал сброс виджетов после клонирования.
+ * Источник:      profcosmetica/snippets/prof-theme-guard.php (v3 от 2026-12-02) — код без изменений.
+ * Обновлён:      2026-12-27 (перенесена v3 вместо v1)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -200,6 +217,39 @@ function prof_tg_check( $event, $option, $old, $new ) {
 	}
 }
 
+/**
+ * v2: защита. Не пропускаем запись, которая сбрасывает охраняемую опцию.
+ * Возврат $old_value из pre_update_option превращает update_option() в пустую операцию
+ * (в том числе когда старое значение не прочиталось и равно false).
+ */
+function prof_tg_allowed() {
+	return (int) get_option( 'prof_tg_allow_until', 0 ) > time();
+}
+
+add_filter( 'pre_update_option', function ( $value, $option, $old_value ) {
+	if ( ! prof_tg_watched( $option ) || 'stylesheet' === $option || 'template' === $option ) {
+		return $value;
+	}
+	if ( ! empty( $GLOBALS['prof_tg_restoring'] ) || prof_tg_allowed() ) {
+		return $value;
+	}
+	$min  = prof_tg_min( $option );
+	$base = get_option( 'prof_tg_baseline', array() );
+	$ref  = max( prof_tg_count( $option, $old_value ), is_array( $base ) && isset( $base[ $option ] ) ? (int) $base[ $option ] : 0 );
+	$now  = prof_tg_count( $option, $value );
+	$bad  = ( $min > 0 && $now < $min ) || ( $ref >= $min && $ref > 0 && $now < $ref * 0.5 );
+	if ( ! $bad ) {
+		return $value;
+	}
+	// Инцидент — не чаще раза в минуту на опцию (при сбое запись может повторяться на каждом запросе).
+	$tkey = 'prof_tg_blk_' . md5( $option );
+	if ( ! get_transient( $tkey ) ) {
+		set_transient( $tkey, 1, MINUTE_IN_SECONDS );
+		prof_tg_incident( 'blocked', $option, sprintf( 'запись НЕ пропущена: было %d, пытались записать %d', $ref, $now ) );
+	}
+	return $old_value;
+}, 999, 3 );
+
 add_action( 'update_option', function ( $option, $old, $value ) {
 	if ( prof_tg_watched( $option ) ) {
 		prof_tg_check( 'update', $option, $old, $value );
@@ -268,7 +318,17 @@ function prof_tg_snapshot( $label = '' ) {
 		)
 	);
 	while ( count( $index ) > 8 ) {
-		$old = array_pop( $index );
+		// v3: сначала выбрасываем самые старые «больные» копии (перед возвратом / автовозвратом),
+		// чтобы частые автовозвраты не вытеснили здоровые копии.
+		$drop = count( $index ) - 1;
+		for ( $i = count( $index ) - 1; $i > 0; $i-- ) {
+			if ( ! prof_tg_counts_ok( isset( $index[ $i ]['counts'] ) ? $index[ $i ]['counts'] : array() ) ) {
+				$drop = $i;
+				break;
+			}
+		}
+		$old = $index[ $drop ];
+		array_splice( $index, $drop, 1 );
 		if ( ! empty( $old['key'] ) ) {
 			delete_option( $old['key'] );
 		}
@@ -277,13 +337,147 @@ function prof_tg_snapshot( $label = '' ) {
 	return true;
 }
 
+/**
+ * Счётчики копии выше минимумов.
+ */
+function prof_tg_counts_ok( $counts ) {
+	if ( ! is_array( $counts ) || ! $counts ) {
+		return false;
+	}
+	foreach ( $counts as $o => $n ) {
+		if ( (int) $n < prof_tg_min( $o ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * Записать значения из копии. $only — список опций (пусто = все из копии).
+ */
+function prof_tg_apply( $data, $only = array() ) {
+	$mods_opt = 'theme_mods_' . get_option( 'stylesheet' );
+	$GLOBALS['prof_tg_restoring'] = true;
+	foreach ( $data as $opt => $val ) {
+		$is_mods = 0 === strpos( $opt, 'theme_mods_' );
+		if ( $is_mods && $opt !== $mods_opt ) {
+			continue; // копия другой темы
+		}
+		if ( $only && ! in_array( $opt, $only, true ) ) {
+			continue;
+		}
+		if ( $is_mods && is_array( $val ) ) {
+			$cur = get_option( $opt, array() );
+			if ( is_array( $cur ) && ! empty( $cur['custom_css_post_id'] ) ) {
+				$val['custom_css_post_id'] = $cur['custom_css_post_id'];
+			}
+		}
+		update_option( $opt, $val, true );
+	}
+	$GLOBALS['prof_tg_restoring'] = false;
+	delete_transient( 'blocksy_dynamic_styles_descriptor' );
+	if ( function_exists( 'prof_sc_bump_version' ) ) {
+		prof_sc_bump_version();
+	}
+	wp_cache_delete( 'alloptions', 'options' );
+}
+
+/**
+ * v3: автовозврат. Если настройки темы / виджеты сброшены (меньше минимума) — возвращаем
+ * сброшенные опции из последней здоровой копии. Срабатывает на любом запросе к PHP
+ * (проверка дешёвая: опции уже в памяти) и раз в час по WP-Cron. Не больше 6 раз в сутки.
+ */
+function prof_tg_autocheck( $source ) {
+	if ( ! empty( $GLOBALS['prof_tg_restoring'] ) || prof_tg_allowed() || wp_installing() ) {
+		return;
+	}
+	$broken = array();
+	$counts = array();
+	foreach ( prof_tg_current() as $o => $v ) {
+		$counts[ $o ] = prof_tg_count( $o, $v );
+		if ( $counts[ $o ] < prof_tg_min( $o ) ) {
+			$broken[] = $o;
+		}
+	}
+	if ( ! $broken ) {
+		return;
+	}
+
+	// Замок: одновременно восстанавливает только один запрос.
+	$lock = (int) get_option( 'prof_tg_lock', 0 );
+	if ( $lock && time() - $lock < 5 * MINUTE_IN_SECONDS ) {
+		return;
+	}
+	if ( $lock ) {
+		delete_option( 'prof_tg_lock' );
+	}
+	if ( ! add_option( 'prof_tg_lock', time(), '', false ) ) {
+		return;
+	}
+
+	$log = array();
+	foreach ( (array) get_option( 'prof_tg_auto_log', array() ) as $t ) {
+		if ( (int) $t > time() - DAY_IN_SECONDS ) {
+			$log[] = (int) $t;
+		}
+	}
+	$note = 'prof_tg_auto_note';
+	if ( count( $log ) >= 6 ) {
+		if ( ! get_transient( $note ) ) {
+			set_transient( $note, 1, 6 * HOUR_IN_SECONDS );
+			prof_tg_incident( 'auto-stop', implode( ', ', $broken ), 'автовозврат НЕ сделан: уже 6 раз за сутки, что-то сбрасывает настройки снова и снова. Сейчас: ' . wp_json_encode( $counts, JSON_UNESCAPED_SLASHES ) );
+		}
+		delete_option( 'prof_tg_lock' );
+		return;
+	}
+
+	$found = null;
+	foreach ( (array) get_option( 'prof_tg_index', array() ) as $row ) {
+		if ( empty( $row['key'] ) ) {
+			continue;
+		}
+		$data = get_option( $row['key'] );
+		if ( is_array( $data ) && prof_tg_healthy( $data ) && isset( $data[ 'theme_mods_' . get_option( 'stylesheet' ) ] ) ) {
+			$found = array( $row, $data );
+			break;
+		}
+	}
+	if ( ! $found ) {
+		if ( ! get_transient( $note ) ) {
+			set_transient( $note, 1, 6 * HOUR_IN_SECONDS );
+			prof_tg_incident( 'auto-stop', implode( ', ', $broken ), 'автовозврат НЕ сделан: нет здоровой копии. Сейчас: ' . wp_json_encode( $counts, JSON_UNESCAPED_SLASHES ) );
+		}
+		delete_option( 'prof_tg_lock' );
+		return;
+	}
+
+	prof_tg_snapshot( 'перед автовозвратом' );
+	prof_tg_apply( $found[1], $broken );
+	$log[] = time();
+	update_option( 'prof_tg_auto_log', $log, false );
+	prof_tg_incident( 'auto-restore', implode( ', ', $broken ), sprintf( 'настройки были сброшены %s, возвращена копия от %s (%s)', wp_json_encode( $counts, JSON_UNESCAPED_SLASHES ), wp_date( 'd.m.Y H:i', (int) $found[0]['time'] ), $source ) );
+	delete_option( 'prof_tg_lock' );
+}
+
+add_action( 'wp_loaded', function () {
+	prof_tg_autocheck( 'запрос' );
+} );
+
+add_action( 'prof_tg_hourly', function () {
+	prof_tg_autocheck( 'проверка раз в час' );
+} );
+
 add_action( 'prof_tg_daily', function () {
+	prof_tg_autocheck( 'ежедневная проверка' );
 	prof_tg_snapshot();
 } );
 
 add_action( 'init', function () {
 	if ( ! wp_next_scheduled( 'prof_tg_daily' ) ) {
 		wp_schedule_event( time() + 300, 'daily', 'prof_tg_daily' );
+	}
+	if ( ! wp_next_scheduled( 'prof_tg_hourly' ) ) {
+		wp_schedule_event( time() + 600, 'hourly', 'prof_tg_hourly' );
 	}
 } );
 
@@ -353,6 +547,10 @@ add_action( 'admin_init', function () {
 
 	if ( 'snapshot' === $action ) {
 		prof_tg_snapshot( 'вручную' );
+	} elseif ( 'allow' === $action ) {
+		update_option( 'prof_tg_allow_until', time() + 15 * MINUTE_IN_SECONDS, false );
+	} elseif ( 'protect' === $action ) {
+		update_option( 'prof_tg_allow_until', 0, false );
 	} elseif ( 'seen' === $action || 'clear' === $action ) {
 		$list = get_option( 'prof_tg_incidents', array() );
 		if ( 'clear' === $action ) {
@@ -373,31 +571,16 @@ add_action( 'admin_init', function () {
 		if ( ! is_array( $data ) ) {
 			wp_die( 'Копия не найдена.' );
 		}
-		$mods_opt = 'theme_mods_' . get_option( 'stylesheet' );
+		$only = array();
+		foreach ( array_keys( $data ) as $opt ) {
+			$is_mods = 0 === strpos( $opt, 'theme_mods_' );
+			if ( 'all' === $what || ( 'mods' === $what && $is_mods ) || ( 'widgets' === $what && 'widget_block' === $opt ) || ( 'sidebars' === $what && 'sidebars_widgets' === $opt ) ) {
+				$only[] = $opt;
+			}
+		}
 		$GLOBALS['prof_tg_restoring'] = true;
 		prof_tg_snapshot( 'перед возвратом' );
-		foreach ( $data as $opt => $val ) {
-			$is_mods = 0 === strpos( $opt, 'theme_mods_' );
-			if ( $is_mods && $opt !== $mods_opt ) {
-				continue; // копия другой темы
-			}
-			if ( 'all' !== $what && ! ( ( 'mods' === $what && $is_mods ) || ( 'widgets' === $what && 'widget_block' === $opt ) || ( 'sidebars' === $what && 'sidebars_widgets' === $opt ) ) ) {
-				continue;
-			}
-			if ( $is_mods && is_array( $val ) ) {
-				$cur = get_option( $opt, array() );
-				if ( is_array( $cur ) && ! empty( $cur['custom_css_post_id'] ) ) {
-					$val['custom_css_post_id'] = $cur['custom_css_post_id'];
-				}
-			}
-			update_option( $opt, $val, true );
-		}
-		$GLOBALS['prof_tg_restoring'] = false;
-		delete_transient( 'blocksy_dynamic_styles_descriptor' );
-		if ( function_exists( 'prof_sc_bump_version' ) ) {
-			prof_sc_bump_version();
-		}
-		wp_cache_delete( 'alloptions', 'options' );
+		prof_tg_apply( $data, $only );
 	} else {
 		return;
 	}
@@ -414,6 +597,8 @@ function prof_tg_render() {
 		'snapshot' => 'Копия сохранена.',
 		'seen'     => 'Инциденты отмечены просмотренными.',
 		'clear'    => 'Список инцидентов очищен.',
+		'allow'    => 'Защита выключена на 15 минут: сейчас можно сбросить или сильно урезать настройки темы / виджеты. Потом она включится сама.',
+		'protect'  => 'Защита снова включена.',
 		'restore'  => 'Копия возвращена. Текущее значение перед этим сохранено отдельной копией «перед возвратом». Проверьте сайт в режиме инкогнито.',
 	);
 	echo '<div class="wrap"><h1>Сторож настроек темы</h1>';
@@ -441,6 +626,20 @@ function prof_tg_render() {
 	$last = (int) get_option( 'prof_tg_last_check', 0 );
 	$next = wp_next_scheduled( 'prof_tg_daily' );
 	echo '<p>Последняя проверка: ' . ( $last ? esc_html( wp_date( 'd.m.Y H:i', $last ) ) : 'ещё не было' ) . '. Следующая по расписанию: ' . ( $next ? esc_html( wp_date( 'd.m.Y H:i', $next ) ) : '—' ) . '.</p>';
+
+	// Защита
+	$until = (int) get_option( 'prof_tg_allow_until', 0 );
+	echo '<h2>Защита от сброса</h2><form method="post">';
+	wp_nonce_field( 'prof_tg' );
+	if ( $until > time() ) {
+		echo '<p style="color:#b32d2e"><strong>Выключена до ' . esc_html( wp_date( 'H:i', $until ) ) . '.</strong> <button class="button" name="prof_tg_action" value="protect">Включить сейчас</button></p>';
+	} else {
+		echo '<p><span style="color:#008a20">Включена:</span> запись, которая сбрасывает настройки темы или виджеты, не пропускается (blocked); если их всё же стёрли в обход WordPress, сайт сам возвращает последнюю здоровую копию (auto-restore, не больше 6 раз в сутки). <button class="button" name="prof_tg_action" value="allow" onclick="return confirm(\'Выключить защиту на 15 минут? Нужно, только если вы сами сбрасываете тему или удаляете много виджетов.\')">Разрешить на 15 минут</button></p>';
+	}
+	echo '</form>';
+	$auto   = (array) get_option( 'prof_tg_auto_log', array() );
+	$hourly = wp_next_scheduled( 'prof_tg_hourly' );
+	echo '<p>Автовозвратов за сутки: ' . (int) count( array_filter( $auto, function ( $t ) { return (int) $t > time() - DAY_IN_SECONDS; } ) ) . ( $auto ? '; последний: ' . esc_html( wp_date( 'd.m.Y H:i', (int) max( $auto ) ) ) : '' ) . '. Проверка раз в час, следующая: ' . ( $hourly ? esc_html( wp_date( 'd.m.Y H:i', $hourly ) ) : '—' ) . ' (и на каждом запросе к сайту мимо кеша).</p>';
 
 	// Копии
 	$index = get_option( 'prof_tg_index', array() );

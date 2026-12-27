@@ -26,6 +26,7 @@ _(пока нет)_
 | Сниппет | Что делает | Статус |
 |---|---|---|
 | [dev-copy-guard](../snippets/dev-copy-guard.php) | Копия без писем и внешних запросов; файлом в mu-plugins копии | готов; ставить сразу после клонирования, снять к этапу 5 |
+| [dev-clone-check](../snippets/dev-clone-check.php) | Временный: ищет на копии данные, повреждённые или стёртые клоном (Инструменты → Проверка клона) | готов, на копии не проверен; удалить после проверки |
 | [prof-filter-cat-order](../snippets/prof-filter-cat-order.php) | Порядок категорий верхнего уровня в фильтре WOOF | готов |
 | [prof-filter-cats-api](../snippets/prof-filter-cats-api.php) | REST-дерево категорий для скрипта фильтра | готов |
 | [prof-woof-settings](../snippets/prof-woof-settings.php) | Настройки WOOF: пустые варианты, подкатегории | готов |
@@ -51,7 +52,7 @@ _(пока нет)_
 | [prof-admin-order-shipping](../snippets/prof-admin-order-shipping.php) | Способ доставки в админке заказа | готов |
 | [prof-shortcode-cache](../snippets/prof-shortcode-cache.php) | Кеш HTML тяжёлых шорткодов на 15 мин | готов, регион убран из ключа |
 | [prof-elementor-dss-off](../snippets/prof-elementor-dss-off.php) | Отключает Elementor Design System Sync на фронтенде | готов |
-| [prof-theme-guard](../snippets/prof-theme-guard.php) | Сторож настроек темы, виджетов и меню | готов |
+| [prof-theme-guard](../snippets/prof-theme-guard.php) | Сторож настроек темы, виджетов и меню: блокирует сброс, автовозврат из копии | готов, v3 (как на копии и profcosmetica) |
 | [prof-pickup-points](../snippets/prof-pickup-points.php) | Поле «Пункт выдачи Европочта» на оформлении, в заказе и письме | готов, без СДЭК и EMS |
 | [prof-checkout-shipping-info](../snippets/prof-checkout-shipping-info.php) | Плашка со сроками под способом доставки | готов, без СДЭК и EMS; сроки — уточнить у Оли |
 | [prof-order-shipping-line](../snippets/prof-order-shipping-line.php) | Строка «Доставка» в итогах заказа: почта бесплатно от 250 BYN | готов; порог — уточнить у Оли |
