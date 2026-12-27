@@ -20,32 +20,34 @@
 
 ## 2. Выключить сниппеты регионов
 Code Snippets → выключить (пока не удалять) все 12:
-- [ ] prof-multiregion
-- [ ] prof-region-country
-- [ ] prof-region-shipping-sync
-- [ ] prof-region-currency-early
-- [ ] prof-region-shipping-cost
-- [ ] prof-region-gateways
-- [ ] pc-region-payment
-- [ ] prof-header-switcher
-- [ ] prof-regions-sitemap
-- [ ] prof-footer-hide-pickup
-- [ ] prof-hide-certificate-regions
-- [ ] prof-coupons-by-only
+- [ ] prof-multiregion — «[reg] Мультирегиональность v2»
+- [ ] prof-region-country — «[reg] страна доставки» / «фикс временный»
+- [ ] prof-region-shipping-sync — «[reg] Регионы доставка»
+- [ ] prof-region-currency-early — «[reg] фикс валюты на чекауте»
+- [ ] prof-region-shipping-cost — «[reg] стоимость доставки»
+- [ ] prof-region-gateways — «Методы оплаты по странам»
+- [ ] pc-region-payment — «[reg] убрать способы оплаты недоступные»
+- [ ] prof-header-switcher — «[reg] переключатель валюты»
+- [ ] prof-regions-sitemap — «[reg] sitemap»
+- [ ] prof-footer-hide-pickup — «Спрятать в футере текст»
+- [ ] prof-hide-certificate-regions — «[reg] Сертификаты»
+- [ ] prof-coupons-by-only — «[reg] ограничение купонов»
 
-Если ещё включены временные сниппеты prof-promo-ticker и prof-checkout-debug, тоже выключить.
+Если ещё включены временные сниппеты prof-promo-ticker («Скидка бегущая строка») и prof-checkout-debug, тоже выключить.
+
+**Не все «[reg]» — региональные.** «[reg] Почта пункт выдачи», «[reg] Checkout доп информация о доставке» и «[reg] Маска телефона» нужны и на новом сайте: в шаге 3 ставим их версии из репозитория и включаем. «[reg] Косметичка в подарок» (prof-gift-regions) — выключен до решения Оли.
 
 ## 3. Поставить версии из репозитория
 Без регионов сниппеты из списка ниже должны быть версиями из `snippets/`: в приехавших с копией остались ветки RU / GE. В Code Snippets откройте сниппет, замените код целиком (без первой строки `<?php`) и сохраните.
 - [ ] [prof-delivery-info](../snippets/prof-delivery-info.php): **новый**, добавить и включить. Заменяет блок «Доставка и оплата» из prof-multiregion.
-- [ ] [prof-pickup-points](../snippets/prof-pickup-points.php)
-- [ ] [prof-checkout-shipping-info](../snippets/prof-checkout-shipping-info.php)
-- [ ] [prof-order-shipping-line](../snippets/prof-order-shipping-line.php)
-- [ ] [prof-checkout-phone-mask](../snippets/prof-checkout-phone-mask.php)
-- [ ] [prof-cart-guard](../snippets/prof-cart-guard.php)
+- [ ] [prof-pickup-points](../snippets/prof-pickup-points.php) — «[reg] Почта пункт выдачи», включить
+- [ ] [prof-checkout-shipping-info](../snippets/prof-checkout-shipping-info.php) — «[reg] Checkout доп информация о доставке», включить
+- [ ] [prof-order-shipping-line](../snippets/prof-order-shipping-line.php) — «Почта письмо стоимость для Европочты/Белпочты»
+- [ ] [prof-checkout-phone-mask](../snippets/prof-checkout-phone-mask.php) — «[reg] Маска телефона», включить
+- [ ] [prof-cart-guard](../snippets/prof-cart-guard.php) — «для ботов»
 - [ ] [prof-coupon-rules](../snippets/prof-coupon-rules.php) (на сайте называется «правила промокодов»)
-- [ ] [prof-checkout-form-storage](../snippets/prof-checkout-form-storage.php)
-- [ ] [prof-shortcode-cache](../snippets/prof-shortcode-cache.php)
+- [ ] [prof-checkout-form-storage](../snippets/prof-checkout-form-storage.php) — «сохранение формы при оформлении после купона»
+- [ ] [prof-shortcode-cache](../snippets/prof-shortcode-cache.php) — «кэширование шорткодов»
 
 Остальные сниппеты из группы «как есть» можно заменить позже, регионов в них нет.
 
