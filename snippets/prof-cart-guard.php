@@ -9,6 +9,8 @@
  *                Заменяет блокировку всего сайта плагином IP2Location Country Blocker, который отключал кеш страниц.
  *                Проверка страны: /?prof_geo_test=pc7319 — показывает, какую страну видит сайт (для диагностики).
  *                Сообщение при блокировке — по-русски, с подсказкой отключить VPN / «Частный узел iCloud» (было «Unavailable.»).
+ *                Каждая блокировка пишется в журнал WooCommerce (Статус → Журналы, источник prof-cart-guard): действие,
+ *                причина, страна, IP без последней части, браузер; не чаще раза в час на IP.
  * Где активен:   woocommerce_add_to_cart_validation (10, 20), woocommerce_store_api_validate_add_to_cart,
  *                woocommerce_after_checkout_validation, woocommerce_store_api_checkout_update_order_from_request,
  *                template_redirect (только тестовый адрес).
@@ -117,11 +119,49 @@ function prof_cart_guard_store_api_error( $code, $message ) {
 	throw new Exception( $message );
 }
 
+/** IP без последней части: для журнала, чтобы не хранить полный адрес. */
+function prof_cart_guard_ip_masked() {
+	$ip = prof_cart_guard_ip();
+	if ( false !== strpos( $ip, ':' ) ) {
+		return implode( ':', array_slice( explode( ':', $ip ), 0, 4 ) ) . ':…';
+	}
+	return preg_replace( '/\.\d+$/', '.xxx', $ip );
+}
+
+/**
+ * Запись блокировки в журнал WooCommerce (Статус → Журналы, источник prof-cart-guard).
+ * Не чаще раза в час на IP и вид блокировки, чтобы боты не раздували журнал.
+ * $action — «корзина» или «заказ», $reason — «страна» или «лимит».
+ */
+function prof_cart_guard_log( $action, $reason ) {
+	if ( ! function_exists( 'wc_get_logger' ) ) {
+		return;
+	}
+	$key = 'prof_cg_log_' . md5( prof_cart_guard_ip() . '|' . $action . '|' . $reason );
+	if ( get_transient( $key ) ) {
+		return;
+	}
+	set_transient( $key, 1, HOUR_IN_SECONDS );
+	$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 200 ) : '—';
+	wc_get_logger()->warning(
+		sprintf(
+			'Блокировка: %s, причина: %s, страна: %s, IP: %s, браузер: %s',
+			$action,
+			$reason,
+			prof_cart_guard_country() ?: '—',
+			prof_cart_guard_ip_masked(),
+			$ua
+		),
+		array( 'source' => 'prof-cart-guard' )
+	);
+}
+
 // 1. Обычное добавление в корзину: кнопка, ссылка ?add-to-cart=, wc-ajax add_to_cart.
 add_filter(
 	'woocommerce_add_to_cart_validation',
 	static function ( $passed ) {
 		if ( $passed && prof_cart_guard_is_blocked() ) {
+			prof_cart_guard_log( 'корзина', 'страна' );
 			wc_add_notice( prof_cart_guard_blocked_msg(), 'error' );
 			return false;
 		}
@@ -133,6 +173,7 @@ add_filter(
 	'woocommerce_add_to_cart_validation',
 	static function ( $passed ) {
 		if ( $passed && prof_cart_guard_rate_limited() ) {
+			prof_cart_guard_log( 'корзина', 'лимит' );
 			wc_add_notice( prof_cart_guard_limit_msg(), 'error' );
 			return false;
 		}
@@ -146,9 +187,11 @@ add_action(
 	'woocommerce_store_api_validate_add_to_cart',
 	static function () {
 		if ( prof_cart_guard_is_blocked() ) {
+			prof_cart_guard_log( 'корзина', 'страна' );
 			prof_cart_guard_store_api_error( 'prof_cart_blocked', prof_cart_guard_blocked_msg() );
 		}
 		if ( prof_cart_guard_rate_limited() ) {
+			prof_cart_guard_log( 'корзина', 'лимит' );
 			prof_cart_guard_store_api_error( 'prof_cart_rate_limited', prof_cart_guard_limit_msg() );
 		}
 	}
@@ -159,6 +202,7 @@ add_action(
 	'woocommerce_after_checkout_validation',
 	static function ( $data, $errors ) {
 		if ( prof_cart_guard_is_blocked() ) {
+			prof_cart_guard_log( 'заказ', 'страна' );
 			$errors->add( 'prof_checkout_blocked', prof_cart_guard_blocked_msg( true ) );
 		}
 	},
@@ -171,6 +215,7 @@ add_action(
 	'woocommerce_store_api_checkout_update_order_from_request',
 	static function () {
 		if ( prof_cart_guard_is_blocked() ) {
+			prof_cart_guard_log( 'заказ', 'страна' );
 			prof_cart_guard_store_api_error( 'prof_checkout_blocked', prof_cart_guard_blocked_msg( true ) );
 		}
 	}
