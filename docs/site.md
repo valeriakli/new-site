@@ -4,7 +4,7 @@
 
 ## Статус
 - **Копия создана 2026-12-19:** `dev.profcosmetica.by` на хостинге profcosmetica (hostfly, cPanel), своя база `profcos1_rxi41`, пароль на папку, защита `dev-copy-guard` в mu-plugins. Вход в админку — через Installatron → копия dev → «login». Своего домена, названия и аккаунта hostfly пока нет.
-- Чек-лист «первые 15 минут» ([plan.md](plan.md)) выполнен 2026-12-23: почта, Telegram, bePaid, фиды, Google for WooCommerce, аналитика и счётчики на копии выключены. Весь свой код — в Code Snippets (WPCode нет). Виджеты, стёртые при клонировании, восстановлены из базы profcosmetica 2026-12-27. Префикс таблиц копии — `yasw_` (на profcosmetica `wp_`). Дальше — этап 2.
+- Чек-лист «первые 15 минут» ([plan.md](plan.md)) выполнен 2026-12-23: почта, Telegram, bePaid, фиды, Google for WooCommerce, аналитика и счётчики на копии выключены. Весь свой код — в Code Snippets (WPCode нет). Виджеты, стёртые при клонировании, восстановлены из базы profcosmetica 2026-12-27. Префикс таблиц копии — `yasw_` (на profcosmetica `wp_`). Регионы и WCML удалены 2026-12-27 ([regions-removal.md](regions-removal.md)): продажа только в Беларусь, зоны RU / GE удалены, сниппеты доставки — версии из репозитория. Дальше — остаток этапа 2 и ~40 сниппетов profcosmetica, которых нет в перечне.
 - Дизайн: палитра и шрифт Manrope утверждены — [design.md](design.md).
 
 ## Напоминания
@@ -37,32 +37,32 @@ _(пока нет)_
 | [prof-description-truncate](../snippets/prof-description-truncate.php) | Длинное описание товара свёрнуто | готов |
 | [prof-tab-add-to-cart](../snippets/prof-tab-add-to-cart.php) | Кнопка «В корзину» после описания товара | готов |
 | [prof-cart-auto-update](../snippets/prof-cart-auto-update.php) | Корзина обновляется сама при смене количества | готов |
-| [prof-coupon-rules](../snippets/prof-coupon-rules.php) | Правила процентных промокодов (без акционных, волос, исключённых брендов) | готов, убрана проверка регионов |
+| [prof-coupon-rules](../snippets/prof-coupon-rules.php) | Правила процентных промокодов (без акционных, волос, исключённых брендов) | готов, убрана проверка регионов; на копии с 27.12 |
 | [prof-checkout-fields](../snippets/prof-checkout-fields.php) | Упрощённая форма оформления | готов |
 | [prof-checkout-messenger](../snippets/prof-checkout-messenger.php) | Поле мессенджера на оформлении | готов |
 | [prof-checkout-errors](../snippets/prof-checkout-errors.php) | Ошибка оформления: прокрутка и плашка | готов |
 | [prof-checkout-order-toggle](../snippets/prof-checkout-order-toggle.php) | Товары в «Ваш заказ» свёрнуты | готов |
 | [prof-checkout-back-reload](../snippets/prof-checkout-back-reload.php) | Перезагрузка оформления после «Назад» | готов |
-| [prof-checkout-form-storage](../snippets/prof-checkout-form-storage.php) | Поля оформления сохраняются в браузере 60 дней | готов, без поля СДЭК |
+| [prof-checkout-form-storage](../snippets/prof-checkout-form-storage.php) | Поля оформления сохраняются в браузере 60 дней | готов, без поля СДЭК; на копии с 27.12 |
 | [prof-shipping-label](../snippets/prof-shipping-label.php) | Подписи «Способ получения заказа», «Сумма» | готов |
 | [prof-shipping-note](../snippets/prof-shipping-note.php) | Текст в скобках у способов доставки — серым | готов |
 | [prof-free-shipping-min](../snippets/prof-free-shipping-min.php) | Бесплатная доставка по Минску от 130 BYN | готов; порог — уточнить у Оли |
 | [prof-payment-title-order](../snippets/prof-payment-title-order.php) | Заголовок «Оплата» и порядок способов | готов |
 | [prof-admin-order-shipping](../snippets/prof-admin-order-shipping.php) | Способ доставки в админке заказа | готов |
-| [prof-shortcode-cache](../snippets/prof-shortcode-cache.php) | Кеш HTML тяжёлых шорткодов на 15 мин | готов, регион убран из ключа |
+| [prof-shortcode-cache](../snippets/prof-shortcode-cache.php) | Кеш HTML тяжёлых шорткодов на 15 мин | готов, регион убран из ключа; на копии с 27.12 |
 | [prof-elementor-dss-off](../snippets/prof-elementor-dss-off.php) | Отключает Elementor Design System Sync на фронтенде | готов |
 | [prof-theme-guard](../snippets/prof-theme-guard.php) | Сторож настроек темы, виджетов и меню: блокирует сброс, автовозврат из копии | готов, v3 (как на копии и profcosmetica) |
-| [prof-pickup-points](../snippets/prof-pickup-points.php) | Поле «Пункт выдачи Европочта» на оформлении, в заказе и письме | готов, без СДЭК и EMS |
-| [prof-checkout-shipping-info](../snippets/prof-checkout-shipping-info.php) | Плашка со сроками под способом доставки | готов, без СДЭК и EMS; сроки — уточнить у Оли |
-| [prof-order-shipping-line](../snippets/prof-order-shipping-line.php) | Строка «Доставка» в итогах заказа: почта бесплатно от 250 BYN | готов; порог — уточнить у Оли |
-| [prof-checkout-phone-mask](../snippets/prof-checkout-phone-mask.php) | Маска телефона +375 на оформлении | готов |
-| [prof-cart-guard](../snippets/prof-cart-guard.php) | Защита корзины от ботов: чёрный список стран, лимит добавлений не из BY | готов |
+| [prof-pickup-points](../snippets/prof-pickup-points.php) | Поле «Пункт выдачи Европочта» на оформлении, в заказе и письме | готов, без СДЭК и EMS; на копии с 27.12 |
+| [prof-checkout-shipping-info](../snippets/prof-checkout-shipping-info.php) | Плашка со сроками под способом доставки | готов, без СДЭК и EMS; сроки — уточнить у Оли; на копии с 27.12 |
+| [prof-order-shipping-line](../snippets/prof-order-shipping-line.php) | Строка «Доставка» в итогах заказа: почта бесплатно от 250 BYN | готов; порог — уточнить у Оли; на копии с 27.12 |
+| [prof-checkout-phone-mask](../snippets/prof-checkout-phone-mask.php) | Маска телефона +375 на оформлении | готов; на копии с 27.12 |
+| [prof-cart-guard](../snippets/prof-cart-guard.php) | Защита корзины от ботов: чёрный список стран, лимит добавлений не из BY | готов; на копии с 27.12 |
 | [prof-menu-brands](../snippets/prof-menu-brands.php) | Подменю всех брендов под «Бренды» | готов |
 | [prof-product-brand](../snippets/prof-product-brand.php) | Строка «Бренд, страна» на странице товара | готов |
 | [prof-brands-page](../snippets/prof-brands-page.php) | Страница /brands/: поиск, буквы, фильтры | готов, цвета новые; на копии не проверен |
 | [prof-home-categories](../snippets/prof-home-categories.php) | Категории на главной, подкатегории по клику | готов, цвета новые; на копии не проверен |
 | [prof-catalog-search](../snippets/prof-catalog-search.php) | Поиск внутри текущего каталога | готов, цвета новые; на копии не проверен |
-| [prof-delivery-info](../snippets/prof-delivery-info.php) | Блок «Доставка и оплата»: вкладка товара, под товарами в категориях, шорткод | готов, вынесен из prof-multiregion; тексты и адрес самовывоза — уточнить у Оли |
+| [prof-delivery-info](../snippets/prof-delivery-info.php) | Блок «Доставка и оплата»: вкладка товара, под товарами в категориях, шорткод | готов, вынесен из prof-multiregion; тексты и адрес самовывоза — уточнить у Оли; на копии с 27.12 |
 
 ## Выключенные
 | Сниппет | Что делал | Почему выключен |

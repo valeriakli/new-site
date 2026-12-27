@@ -41,7 +41,7 @@
 
 **2. Чистка копии**
 - [ ] Удалить заказы, клиентов, пользователей, сертификаты, подписчиков
-- [ ] Убрать регионы: WCML, `/ru/`, `/ge/`, сниппеты регионов, фиды RU / GE — пошагово: [regions-removal.md](regions-removal.md)
+- [x] Убрать регионы: WCML, `/ru/`, `/ge/`, сниппеты регионов, фиды RU / GE (2026-12-27) — пошагово: [regions-removal.md](regions-removal.md)
 - [ ] Снять счётчики, пиксели, фиды, почту (SMTP) и ключи bePaid profcosmetica
 - [ ] Плагины — по [plugins-migration.md](plugins-migration.md), сниппеты — по [snippets-migration.md](snippets-migration.md) (перечни готовы; список плагинов сверить с полным)
 
