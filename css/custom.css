@@ -1,0 +1,784 @@
+/* ==========================================================================
+   new-site (временное имя) — дополнительные стили сайта
+   Где на сайте: «Внешний вид» → «Настроить» → «Дополнительные стили» (Additional CSS).
+   Источник: profcosmetica/css/custom.css от 2026-12-13 — цвета заменены палитрой
+   docs/design.md, убраны правила переключателя регионов и WCML.
+   Обновлено: 2026-12-27
+
+   Правила:
+   - Это главная копия. Меняем здесь, потом копируем на сайт целиком.
+   - Цвета берём из переменных: --color-1…--color-6 (заданы ниже) или
+     --theme-palette-color-N (палитра Blocksy, значения — в docs/design-setup.md).
+   - Розовый — только фон, рамки и тени. Текст всегда тёмный (--color-3):
+     розовый текст на белом и белый на розовом не проходят по контрасту.
+   - Точки переключения Blocksy: телефон ≤ 689.98px, планшет ≤ 999.98px.
+     Старые правила используют и другие ширины — их не трогали, чтобы
+     вёрстка не съехала.
+   - Порядок правил внутри разделов важен: где одно правило переопределяет
+     другое (например, ≤768px, потом ≤500px), позднее идёт ниже.
+   ========================================================================== */
+
+
+/* ---------- 1. Переменные ---------- */
+
+:root {
+    --color-1: #FFC6E5; /* розовый светлый: фон плашек, мобильное меню */
+    --color-2: #F792C3; /* акцент: кнопки, рамки, активные элементы — не для текста */
+    --color-3: #393939; /* текст и заголовки */
+    --color-4: #393939;
+    --color-5: #767676; /* второстепенный текст */
+    --color-6: #F47DB6; /* акцент при наведении */
+    --color-bg: #F7F7F7; /* фон карточек и блоков */
+    --color-old-price: #AAAAAA;
+    --color-white: #FFFFFF;
+}
+
+
+/* ---------- 2. Общие элементы ---------- */
+
+/* Кнопки по всему сайту */
+.button { max-width: 250px !important; padding: 15px 30px; min-width: 150px; }
+.single_add_to_cart_button { padding: 13px 20px !important; }
+
+/* Кнопка с обводкой (используется в категориях) */
+.reverted-button {
+    background-color: var(--theme-palette-color-7);
+    font-weight: 500;
+    fill: var(--theme-palette-color-3);
+    color: var(--theme-palette-color-3);
+    border-style: solid;
+    border-color: var(--theme-palette-color-1);
+    border-radius: 35px;
+    padding: 16px 14px;
+}
+
+/* Должно идти ПОСЛЕ .reverted-button: на телефоне и у неё отступы 11px 20px */
+@media (max-width: 480px) {
+    .button { padding: 11px 20px; min-width: 140px; }
+}
+
+.spinner { margin: 0 auto; }
+
+/* Ссылки в тексте страниц: цвет текста остаётся тёмным, при наведении — розовое подчёркивание */
+.entry-content a:not(.button):not(.wp-element-button):not(.elementor-button):hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-2);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* Уведомления WooCommerce («Товар добавлен в корзину» и т.п.) */
+#main > div > article > div.woocommerce-notices-wrapper > div > a { margin: 0 !important; }
+.woocommerce-notices-wrapper { margin-bottom: 10px; }
+.woocommerce-notices-wrapper .woocommerce-message { gap: 20px; }
+
+/* Шрифт на телефонах. Основной текст — из настроек Blocksy (14px на телефоне).
+   Раньше здесь стояло 11px — слишком мелко. */
+@media (max-width: 500px) {
+    :root { --theme-button-font-size: 13px; }
+}
+
+
+/* ---------- 3. Шапка: меню, поиск ---------- */
+
+header .sub-menu { overflow-y: auto; max-height: 500px; }
+
+/* Мобильное меню — пункты-«таблетки» */
+.mobile-menu > ul { display: flex; flex-direction: column; gap: 10px; }
+.mobile-menu li { background: var(--color-1); padding: 10px 20px; border-radius: 20px; }
+.mobile-menu[data-submenu-dots=yes] [class*=children] > ul li a:not(:empty):before { width: 20px !important; }
+
+/* Поиск (Ivory Search) */
+.is-search-input {
+    border-start-start-radius: 28px !important;
+    border-end-start-radius: 28px !important;
+}
+.is-search-icon {
+    border-start-end-radius: 28px;
+    border-end-end-radius: 28px;
+    border-left: none;
+}
+@media (min-width: 500px) {
+    .is-search-input { width: 500px; }
+}
+div.is-ajax-search-details,
+div.is-ajax-search-result { background: var(--color-bg) !important; padding: 2px !important; }
+.is-ajax-search-details a,
+.is-ajax-search-result a { color: black !important; font-weight: 500; }
+.is-show-more-results {
+    margin-top: 0 !important;
+    padding: 10px !important;
+    font-weight: 600;
+    color: var(--color-3);
+    background: var(--color-1);
+}
+
+/* Телефон и планшет: корзина и меню (отступы подбирались на profcosmetica, когда рядом
+   был переключатель региона; после дизайна шапки проверить) */
+@media (max-width: 999.98px) {
+    #header [data-device="mobile"] .ct-header-cart { margin-right: 22px; }
+    #header [data-device="mobile"] .ct-header-trigger { margin-left: 0; }
+    /* Область нажатия 44×44 вокруг значков 26px (рекомендация Apple / Google), внешне ничего не меняется */
+    #header [data-device="mobile"] .ct-header-cart > .ct-cart-item,
+    #header [data-device="mobile"] .ct-header-trigger { position: relative; }
+    #header [data-device="mobile"] .ct-header-cart > .ct-cart-item::before,
+    #header [data-device="mobile"] .ct-header-trigger::before { content: ""; position: absolute; inset: -9px; }
+}
+/* Телефон: шапка ниже — 68px вместо 110 (высоту задавал логотип, в Blocksy до 111px) */
+@media (max-width: 767px) {
+    #header [data-device="mobile"] [data-row*="top"] { --height: 68px; }
+    #header [data-device="mobile"] .site-logo-container { --logo-max-height: 68px; }
+}
+
+/* Меню в шапке на ноутбуках: пункты плотнее; кнопка «КАТАЛОГ» скрыта
+   (в меню есть пункт «Каталог»). Что не помещается — Blocksy убирает в «Больше». */
+@media (min-width: 1000px) and (max-width: 1799.98px) {
+    #header [data-device="desktop"] .header-menu-1 { --menu-items-spacing: 22px; }
+}
+@media (min-width: 1000px) and (max-width: 1679.98px) {
+    #header [data-device="desktop"] .header-menu-1 { --menu-items-spacing: 16px; }
+    #header [data-device="desktop"] .header-menu-1 > ul > li > a { font-size: 11px; }
+    #header [data-device="desktop"] .ct-header-cta { display: none; }
+}
+
+/* Мини-корзина в шапке */
+.ct-cart-content { min-width: 400px; }
+/* Разметка мини-корзины — стандартная WooCommerce / Blocksy (Royal Elementor Addons
+   выключен 09.12.2026, его правила .wpr-woo-mini-cart убраны 13.12.2026). */
+.woocommerce-mini-cart__buttons { display: flex !important; justify-content: center; }
+/* Телефон: корзина на всю ширину экрана с полями 8px. Отсчёт идёт от строки шапки,
+   а не от значка — поэтому не уезжает за край, где бы значок ни стоял
+   (раньше был сдвиг -100px от значка и ширина 100vw: правый край обрезался) */
+@media (max-width: 500px) {
+    #header [data-device="mobile"] .ct-header-cart { position: static; }
+    #header [data-device="mobile"] .ct-header-cart .ct-cart-content {
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin-top: 0 !important; /* без отступа Blocksy 24px: корзина сразу под шапкой, без полосы */
+    }
+}
+
+
+/* ---------- 4. Главная (Elementor) ---------- */
+
+/* Баннер: на телефоне картинка уходит в фон под текст */
+@media (max-width: 998px) {
+    .container .main-hero + .elementor-widget-image { display: none; }
+    .container { position: relative; z-index: 1; overflow: hidden; }
+    .container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("/wp-content/uploads/2026/07/preview-banner-mobile.avif") center / cover no-repeat;
+        opacity: .5;
+        z-index: 0;
+    }
+    .container > .e-con-inner { position: relative; z-index: 1; }
+    .container .e-con-inner h2,
+    .container .e-con-inner p { text-align: center; }
+    .container .buttons { flex-direction: column; }
+    .container .buttons .elementor-button { width: 100%; }
+}
+@media (max-width: 1100px) {
+    .container .e-con-inner { padding: 50px 0 0; }
+}
+/* Телефон: первый блок главной компактнее (просьба Оли 02.12.2026) — меньше отступы
+   и шрифт, кнопки в ряд. Главная — страница 964. Пустой заголовок «Главная» над блоком прячем. */
+@media (max-width: 767px) {
+    article:has(.main-hero) > .hero-section { display: none; }
+    .elementor > .container.e-con { --margin-top: 68px; --padding-top: 0px; --padding-bottom: 0px; } /* 68px = высота шапки */
+    .elementor > .container > .e-con-inner { padding: 14px 0 16px; }
+    .container .main-hero { padding: 0 4px; }
+    .elementor .container .main-hero .elementor-widget-heading { margin-bottom: 8px; }
+    .elementor .container .main-hero h1.elementor-heading-title { font-size: 15px; line-height: 1.35; }
+    .container .main-hero .elementor-icon-list-item { font-size: 13px; line-height: 1.35; }
+    .container .main-hero .elementor-icon-list-text { padding-inline-start: 6px; }
+    .container .main-hero .elementor-icon-list-items li + li { margin-top: 3px; }
+    .container .main-hero .elementor-widget-icon-list { margin-bottom: 4px; }
+    .container .main-hero .elementor-widget-text-editor { margin-bottom: 0; }
+    .container .main-hero .elementor-widget-text-editor p { line-height: 1.3; margin: 0; }
+    .container .buttons.e-con { flex-direction: row; gap: 10px; padding: 10px 0 0; }
+    .container .buttons .elementor-widget-button { flex: 1 1 0; min-width: 0; }
+    .elementor .container .buttons .elementor-button { width: 100%; padding: 10px 6px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 374px) {
+    .elementor .container .buttons .elementor-button { font-size: 13px; }
+}
+
+/* Заголовок над блоком товаров */
+.elementor-964 .elementor-element.elementor-element-aa9a7ca { margin-bottom: 20px; }
+@media (max-width: 480px) {
+    .elementor-964 .elementor-element.elementor-element-aa9a7ca .elementor-heading-title { font-size: 15px; }
+}
+
+/* Блок товаров */
+#main-products ul.products { gap: 50px 70px; }
+#main-products ul.products .meta-categories { display: none; }
+#main-products .price { font-size: 1.15em; font-weight: 800; }
+
+/* Категории-«кубики» и подкатегории-«капсулы» ([product_categories_with_subcategories]) */
+.product-category-wrapper { display: flex; flex-direction: column; gap: 2rem; }
+.product-category-cubes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 10px;
+}
+.cat-cube {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    text-align: center;
+    transition: transform .2s;
+}
+.cat-cube:hover { transform: translateY(-4px); }
+.cat-icon img { max-width: 100px; height: auto; }
+.cat-name { display: block; margin-top: 10px; font-size: 16px; font-weight: 500; }
+.subcategory-capsules { display: flex; flex-wrap: wrap; gap: 12px; }
+.cat-capsule {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 2px solid var(--color-2);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--color-3);
+    text-decoration: none;
+    transition: .25s;
+}
+.cat-capsule:hover { background: var(--color-2); color: var(--color-3); }
+.cat-capsule .arrow { margin-left: 6px; font-size: 1rem; opacity: .7; }
+.cat-capsule:hover .arrow { opacity: 1; transform: translateX(2px); }
+@media (max-width: 998px) {
+    .product-category-wrapper .subcategory-capsules { display: none; }
+}
+
+/* Окно с подкатегориями (на телефоне) */
+.subcategory-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.subcategory-modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .2);
+    animation: .3s slideUp;
+}
+@keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Карусель брендов (snippets/my-brand-carousel.php) */
+.swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px !important;
+    background: #fff;
+    box-sizing: border-box;
+}
+.swiper-wrapper img {
+    max-height: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* ---------- 5. Каталог: шапка категории, карточки, фильтр ---------- */
+
+/* Шапка страниц категорий — светло-розовая плашка, текст тёмный */
+[data-prefix=woo_categories] .hero-section[data-type=type-2] {
+    background-color: var(--color-1);
+    --min-height: 160px;
+    --container-padding: 50px 0px 12px 0;
+}
+@media (min-width: 999.99px) {
+    [data-prefix=woo_categories] .hero-section[data-type=type-2] { --container-padding: 73px 0px 12px 0; }
+}
+.hero-section[data-type=type-2] > [class*=ct-container] {
+    justify-content: flex-end;
+    min-height: 205px;
+    z-index: 1;
+}
+@media (min-width: 1000px) {
+    .hero-section[data-type=type-2] > [class*=ct-container] { min-height: 270px; }
+}
+.entry-header .page-description { color: var(--color-3); }
+[data-prefix=woo_categories] .hero-section[data-type=type-2] .page-title,
+[data-prefix=woo_categories] .hero-section[data-type=type-2] .ct-breadcrumbs,
+[data-prefix=woo_categories] .hero-section[data-type=type-2] .ct-breadcrumbs a { color: var(--color-3); }
+.term-description { margin-top: 90px; }
+.archive main .ct-container { grid-row-gap: 0; }
+
+@media (max-width: 998px) {
+    .woo-listing-top .woocommerce-ordering .ct-sort-icon { left: 30%; top: 31%; }
+}
+
+/* Счётчик товаров у категорий не показываем */
+.product-category .count,
+.woocommerce .actions .button[name=update_cart] { display: none !important; }
+
+/* Карточки товаров: цена и кнопка прижаты к низу */
+.products .product { justify-content: space-between; }
+.products .price,
+.wc-block-components-product-price .price { margin-top: auto; }
+.products .product .ct-woo-card-actions { display: flex; flex-direction: column; justify-content: flex-end; }
+.ct-woo-card-actions { margin-top: 10px !important; }
+.wc-block-product { display: flex; flex-direction: column; justify-content: space-between; }
+.wp-block-woocommerce-product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+@media (max-width: 500px) {
+    [data-products] .woocommerce-loop-category__title,
+    [data-products] .woocommerce-loop-product__title { font-size: 13px; }
+}
+
+/* Компактные карточки в каталоге, категориях и брендах (замечание SEO-специалиста 07.12.2026:
+   «огромные 3 карточки на экран»). Только [data-prefix=woo_categories] — главная и «Похожие
+   товары» на странице товара не меняются. 24 товара на странице — snippets/prof-catalog-per-page.php. */
+@media (min-width: 1000px) {
+    /* Шапка «Каталог» / категории ниже: 115px вместо 220px; сверху 64px — место под шапку сайта */
+    [data-prefix=woo_categories] .hero-section[data-type=type-2] > [class*=ct-container] {
+        min-height: 0;
+        padding: 64px 0 24px;
+    }
+    [data-prefix=woo_categories] .hero-section .page-title { font-size: 36px; margin-top: 2px; }
+    [data-prefix=woo_categories] .ct-container[data-sidebar] { padding-top: 30px; }
+}
+@media (min-width: 1200px) {
+    [data-prefix=woo_categories] [data-products] { --shop-columns: repeat(4, minmax(0, 1fr)); }
+}
+[data-prefix=woo_categories] [data-products] { column-gap: 22px; row-gap: 34px; }
+/* Квадратное фото: картинки товаров 500×500, при 3:4 сверху и снизу был пустой фон */
+[data-prefix=woo_categories] [data-products] .ct-media-container img { aspect-ratio: 1 / 1 !important; }
+[data-prefix=woo_categories] [data-products] figure { margin-bottom: 10px; }
+/* Название — не больше 3 строк, полное — на странице товара */
+[data-prefix=woo_categories] [data-products] .woocommerce-loop-product__title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(1.35em * 3);
+    margin: 0 0 8px;
+}
+[data-prefix=woo_categories] [data-products] .price { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+[data-prefix=woo_categories] [data-products] .prof-instock { font-size: 11px; }
+[data-prefix=woo_categories] [data-products] .ct-woo-card-actions .button {
+    min-height: 36px;
+    padding: 6px 22px;
+    font-size: 13px;
+}
+@media (max-width: 689.98px) {
+    [data-prefix=woo_categories] [data-products] { column-gap: 12px; row-gap: 24px; }
+    [data-prefix=woo_categories] [data-products] .woocommerce-loop-product__title { font-size: 13px; }
+    [data-prefix=woo_categories] [data-products] .price { font-size: 15px; }
+}
+
+/* Боковая колонка с фильтром на планшете и телефоне.
+   Blocksy её прячет, а фильтр WOOF живёт в ней — поэтому показываем принудительно. */
+@media (max-width: 1024px) {
+    aside#sidebar.ct-hidden-sm.ct-hidden-md {
+        position: absolute;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+/* Мобильный режим WOOF (кнопка «Открыть каталог») WOOF включает только по User-Agent
+   телефона. Без него (iPad, узкое окно компьютера) колонка с position:absolute
+   ложилась поверх поиска и товаров — ставим её в поток, над товарами. */
+@media (max-width: 999.98px) {
+    body:not(:has(.woof_show_mobile_filter)) aside#sidebar.ct-hidden-sm.ct-hidden-md {
+        position: static;
+        margin-bottom: 30px;
+    }
+}
+@media (min-width: 690px) and (max-width: 999.98px) {
+    body:not(:has(.woof_show_mobile_filter)) aside#sidebar .woof_list { columns: 2; column-gap: 30px; }
+    body:not(:has(.woof_show_mobile_filter)) aside#sidebar .woof_list > li { break-inside: avoid; }
+}
+
+/* Фильтр WOOF */
+.woof_term_1416,
+.woof_term_1500 { display: none; } /* скрытые пункты фильтра; лучше исключить их в настройках WOOF */
+.woof_list label { margin-bottom: 0; margin-top: 5px; }
+.widget-woof .woof_show_filter_for_mobile { top: calc(0% + 100px) !important; }
+.woof_hide_mobile_filter { text-align: right; }
+.woof_submit_search_form_container { justify-content: space-around; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 768px) {
+    [data-vertical-spacing*=top] { padding-top: 0; }
+
+    /* Кнопки фильтра прилеплены к низу экрана */
+    .woof_submit_search_form_container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        background: #fff;
+        padding: 12px 15px;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, .12);
+        display: flex;
+        gap: 10px;
+        margin: 0;
+    }
+    /* чтобы последние бренды не прятались под кнопками */
+    .woof_container_pwb-brand .woof_container_inner { padding-bottom: 90px; }
+    /* кнопка чата (Bit Assist) — над панелью, а не поверх неё */
+    body:has(.woof_submit_search_form_container) #bit-assist-widget-container { bottom: 87px !important; }
+}
+
+/* Подарочные сертификаты */
+.gift-cards ul.products { max-width: 480px; margin: 0 auto; padding: 0; list-style: none; }
+.gift-cards ul.products li.product {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(247, 146, 195, .35);
+    transition: box-shadow .3s, transform .3s;
+}
+.gift-cards ul.products li.product:hover { transform: translateY(-4px); }
+.gift-cards ul.products li.product figure a img {
+    width: 170px;
+    border-radius: 10px;
+    object-fit: contain;
+    aspect-ratio: 3 / 4;
+    display: block;
+    margin: 0 auto;
+}
+.gift-cards ul.products li.product h2.woocommerce-loop-product__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-3);
+    margin: 0 0 10px;
+    flex-grow: 1;
+}
+.gift-cards ul.products li.product h2 a { color: var(--color-3); text-decoration: none; }
+.gift-cards ul.products li.product h2 a:hover { text-decoration: underline; text-decoration-color: var(--color-2); }
+.gift-cards ul.products li.product span.price { font-size: 1.2rem; font-weight: 600; color: var(--color-3); margin-bottom: 12px; }
+.gift-cards ul.products li.product .button {
+    background-color: var(--color-2);
+    color: var(--color-3);
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color .3s;
+}
+.gift-cards ul.products li.product .button:hover { background-color: var(--color-6); color: var(--color-3); }
+
+
+/* ---------- 6. Бренды: описание бренда (страница всех брендов — в snippets/prof-brands-page.php) ---------- */
+
+/* Описание бренда под товарами (snippets/prof-brand-description.php) */
+.brand-description-after-products {
+    margin: 30px 0;
+    padding: 20px;
+    border: 2px solid var(--color-2);
+    border-radius: 12px;
+    background: #fff;
+}
+.single-brand-description { display: block; }
+.single-brand-description::after { content: ""; display: block; clear: both; } /* clearfix для float */
+.single-brand-description .brand-logo img {
+    display: block;
+    max-width: 120px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    padding: 5px;
+    background: #fff;
+}
+.single-brand-description .brand-text { font-size: 16px; line-height: 1.7; color: #555; }
+@media (min-width: 769px) {
+    .single-brand-description .brand-logo { float: left; margin: 5px 20px 10px 0; } /* текст обтекает логотип */
+}
+@media (max-width: 768px) {
+    .single-brand-description .brand-logo { float: none; text-align: center; padding-bottom: 15px; margin: 0 auto; }
+    .single-brand-description .brand-logo img { margin: 0 auto; }
+}
+
+
+/* ---------- 7. Страница товара ---------- */
+
+.tab-pwb_tab-content { display: flex; flex-direction: column; gap: 1.5rem; }
+.ct-cart-actions { align-items: center; }
+
+/* Логотип бренда и страна (snippets/prof-product-brand.php) */
+div.product-entry-wrapper.is-width-constrained > div.summary.entry-summary.entry-summary-items > div.pwb-single-product-brands.pwb-clearfix {
+    max-width: 150px;
+    margin: 3px auto 15px auto;
+    padding: 0;
+}
+.product-brand-country { margin: 10px 0; font-size: 15px; }
+.product-brand-country a { font-weight: 600; text-decoration: none; }
+
+@media (max-width: 768px) {
+    h1.product_title { font-size: 14px; }
+    div.product-entry-wrapper.is-width-constrained > div.summary.entry-summary.entry-summary-items > div.pwb-single-product-brands.pwb-clearfix {
+        display: flex;
+        align-items: center;
+        height: 55px;
+    }
+    div.product-entry-wrapper.is-width-constrained > div.summary.entry-summary.entry-summary-items > div.product_meta { margin: 0; }
+    div.woocommerce-tabs.wc-tabs-wrapper { padding: 0; }
+}
+@media (max-width: 689.98px) {
+    [data-prefix=product] [class*=ct-container] > article[class*=post] { --theme-boxed-content-spacing: 0 40px 20px 40px; }
+    .entry-summary-items > .price { --product-element-spacing: 20px; }
+    .product > .woocommerce-tabs,
+    .product[class*=gallery] .entry-summary-items > :last-child { padding-top: 15px; }
+    .product[class*=gallery] .entry-summary-items > * { margin-bottom: 16px; }
+    .pwb-single-product-brands img { max-height: 55px; object-fit: contain; }
+    .entry-summary .pwb-single-product-brands { justify-content: center; }
+    .woocommerce div.product div.woocommerce-tabs div.woocommerce-Tabs-panel.panel { padding-top: 20px; }
+    #main > div > article > div.woocommerce-notices-wrapper > div > a { align-self: center; }
+    .woocommerce-notices-wrapper .woocommerce-message { flex-direction: column; }
+}
+
+
+/* ---------- 8. Корзина ---------- */
+
+.cart-subtotal td { justify-content: flex-end; }
+
+@media (max-width: 768px) {
+    .woocommerce-cart-form table.shop_table,
+    .woocommerce-cart-form table.shop_table td,
+    .woocommerce-cart-form table.shop_table th { border: none; }
+    .woocommerce-cart-form tr.cart_item { border-bottom: 1px solid #e0e0e0; }
+    .woocommerce-cart-form tr.cart_item:last-of-type { border-bottom: none; }
+    .woocommerce-cart-form .product-thumbnail img { max-width: 180px; height: auto; display: block; margin: 0 auto; }
+    .woocommerce-cart-form .product-name { padding-left: 8px; }
+    .woocommerce-cart-form .product-remove a.remove {
+        font-size: 40px;
+        line-height: 1;
+        width: 36px;
+        height: 36px;
+        text-align: center;
+        display: inline-block;
+    }
+    .woocommerce-cart-form .product-remove a.remove:hover { color: #d9534f; }
+}
+
+@media (max-width: 500px) {
+    table.shop_table_responsive tbody td { text-align: left; }
+
+    /* Строка товара — сетка 3×2:
+       [фото]  [название]    [крестик]
+               [количество]  [сумма]   */
+    .woocommerce-cart-form__cart-item {
+        display: grid;
+        grid-template-columns: 100px 1fr 80px;
+        grid-template-rows: 110px auto;
+        align-items: center;
+    }
+    .woocommerce-cart-form .product-thumbnail img { max-width: 100px; }
+    .woocommerce-cart-form__cart-item .product-thumbnail { grid-column: 1; grid-row: 1; }
+    .woocommerce-cart-form__cart-item .product-name { grid-column: 2; grid-row: 1; font-size: 12px; padding-top: 0; }
+    .woocommerce-cart-form__cart-item .product-name a { font-weight: 700; }
+    .woocommerce-cart-form__cart-item .product-remove { grid-column: 3; grid-row: 1; justify-self: end; order: 1; }
+    .woocommerce-cart-form__cart-item .product-quantity { grid-column: 2; grid-row: 2; padding-top: 0; }
+    .woocommerce-cart-form__cart-item .product-price { display: none; }
+    .woocommerce-cart-form__cart-item .product-subtotal { grid-column: 3; grid-row: 2; }
+    /* подписи «Товар:», «Количество:» и т.п. не нужны */
+    .woocommerce-cart-form__cart-item td.product-name::before,
+    .woocommerce-cart-form__cart-item td.product-quantity::before,
+    .woocommerce-cart-form__cart-item td.product-price::before,
+    .woocommerce-cart-form__cart-item td.product-subtotal::before { content: none !important; }
+
+    .coupon .button { max-width: unset !important; }
+    div.price { display: flex; flex-direction: column; }
+    div.price div { color: var(--color-5); font-size: 13px; margin-bottom: 12px; }
+    .cart-subtotal td { display: flex !important; gap: 10px; }
+    .cart-collaterals .woocommerce-shipping-totals,
+    .cart-collaterals .order-total { display: none; }
+    #pwgc-redeem-gift-card-container { display: flex; flex-direction: column; }
+    #pwgc-redeem-button { min-width: 100%; margin-top: 10px; }
+    .checkout-button { display: block; margin: 35px auto 0; }
+}
+
+
+/* ---------- 9. Оформление заказа ---------- */
+
+.woocommerce-billing-fields .form-row-first { width: 100%; }
+#order_comments { max-height: 70px; }
+.woocommerce-checkout-payment { padding: 0 20px; }
+
+/* Способы доставки — карточки */
+.woocommerce-shipping-methods { list-style: none; padding: 0; margin: 0; }
+.woocommerce-shipping-methods li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background-color: var(--color-bg);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.woocommerce-shipping-methods li:hover { background-color: #fff; border-color: var(--color-2); }
+.woocommerce-shipping-methods li input[type="radio"] { margin-right: 10px; cursor: pointer; }
+.woocommerce-shipping-methods li label { flex: 1; cursor: pointer; font-weight: 500; color: #333; }
+.woocommerce-shipping-methods li label .woocommerce-Price-amount { font-weight: 700; color: var(--color-3); margin-left: 5px; }
+
+/* Способы оплаты — карточки */
+.wc_payment_methods { list-style: none; padding: 0; margin: 0; }
+.wc_payment_methods li {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 15px;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background-color: var(--color-bg);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.wc_payment_methods li:hover { background-color: #fff; border-color: var(--color-2); }
+.wc_payment_methods li > label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    color: #333;
+    padding: 0 !important;
+}
+.wc_payment_methods li input[type="radio"] { margin-right: 10px; cursor: pointer; }
+.wc_payment_methods li input[type="radio"]:checked + label { font-weight: 700; color: var(--color-3); }
+/* описание способа — только у выбранного */
+.wc_payment_methods li .payment_box {
+    display: none;
+    margin-top: 8px;
+    padding-left: 28px;
+    font-size: 14px;
+    color: #555;
+}
+.wc_payment_methods li input[type="radio"]:checked ~ .payment_box { display: block; }
+
+
+/* ---------- 10. Футер и боковые виджеты ---------- */
+
+/* Футер Blocksy — три строки:
+   верх     — логотип (#block-34) | магазин и режим работы (#block-250) | самовывоз, email, телефон (#block-25);
+   середина — соцсети | реквизиты ООО («Копирайт» в «Настроить» → «Футер»);
+   низ      — логотипы оплаты (#block-42), Торговый реестр (#block-255), «Документы» и органы
+              по защите прав потребителей (сниппет prof-footer-legal).
+   На компьютере верх и середина стоят в одной сетке 3 колонки: соцсети под логотипом,
+   реквизиты под текстом, левые края совпадают. Шрифт везде 14 / 12 / 11px вместо 16 / 11. */
+.ct-footer .ct-container { padding: 2rem 0 !important; }
+.ct-footer [data-row='middle'] .ct-container { gap: 10px; }
+.ct-footer .ct-widget { --theme-content-spacing: 1em; }
+.ct-footer .ct-widget:not(:first-child) { margin-top: 0 !important; }
+/* Пустые абзацы и пустые виджеты не дают лишних отступов.
+   #block-23, #block-260 — пустые виджеты; лучше удалить их в «Внешний вид» → «Виджеты» */
+#footer .wp-block-paragraph:empty,
+#block-23, #block-260 { display: none !important; }
+/* Переключатель регионов в футере (виджет приехал с profcosmetica). Удалить виджет в «Внешний вид» → «Виджеты» и это правило */
+#block-263 { display: none !important; height: 0 !important; }
+
+/* Тексты верхней строки: 14px вместо 16, плотнее */
+#footer [data-row='top'] .ct-widget {
+    --theme-font-size: 14px;
+    --theme-line-height: 1.55;
+}
+#footer [data-row='top'] .wp-block-group > p { margin: 0 0 6px; }
+#footer #block-250 strong:first-child { color: var(--color-3); }
+#footer #block-34 img { width: 120px; height: auto; }
+#footer #block-34 figure { margin: 0; }
+
+/* Реквизиты ООО: 12px, цвет как у текста футера */
+#footer .ct-footer-copyright { --theme-font-size: 12px; --theme-line-height: 1.6; }
+#footer .ct-footer-copyright p { color: var(--color-5); }
+
+/* Нижняя строка: Торговый реестр — тем же мелким шрифтом, что и блок ниже */
+#block-42 { max-width: 75%; }
+#footer #block-255 {
+    --theme-font-size: 12px;
+    --theme-line-height: 1.5;
+    margin-top: 14px !important;
+    text-align: center;
+}
+#footer .prof-footer-legal { margin-top: 4px !important; }
+
+@media (min-width: 1000px) {
+    #footer [data-row='top'] .ct-container,
+    #footer [data-row='middle'] .ct-container {
+        grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.4fr) !important;
+        column-gap: 40px !important;
+        align-items: start;
+    }
+    #footer [data-row='top'] .ct-container { padding: 2.5rem 0 1.25rem !important; }
+    #footer [data-row='middle'] .ct-container { padding: 0 0 1.75rem !important; align-items: center; }
+    #footer [data-row='middle'] [data-column='copyright'] {
+        grid-column: 2 / -1;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    #footer [data-row='bottom'] .ct-container { padding: 1.5rem 0 1.75rem !important; }
+}
+
+@media (max-width: 999.98px) {
+    #footer [data-row='top'] .ct-container { padding: 2rem 0 0.5rem !important; row-gap: 14px; }
+    #footer [data-row='middle'] .ct-container { padding: 0.5rem 0 1.5rem !important; row-gap: 14px; }
+    #footer [data-row='bottom'] .ct-container { padding: 1.25rem 0 1.5rem !important; }
+    #footer #block-34 img { width: 100px; }
+    #block-42 { max-width: 100%; }
+}
+/* Планшет: всё по левому краю, реквизиты тоже (тема ставит их вправо) */
+@media (min-width: 690px) and (max-width: 999.98px) {
+    #footer [data-row='middle'] [data-column='copyright'] { justify-content: flex-start; text-align: left; }
+}
+
+
+/* ---------- 11. Личный кабинет ---------- */
+
+tr:has(.order-actions--heading) { display: none; }

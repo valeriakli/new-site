@@ -30,6 +30,9 @@
 - Розовая волнистая лента с бегущим текстом между секциями.
 - Шрифт — **Manrope** (Google Fonts, есть кириллица) для заголовков и текста.
 
+## Настройка на сайте
+Палитра Blocksy (8 цветов), кнопки, шапка, Manrope, Elementor — [design-setup.md](design-setup.md). Дополнительные стили сайта — [css/custom.css](../css/custom.css) (главная копия, на сайт копируется целиком).
+
 ## Макеты
 - Главная (черновик, 2026-11-25): холст https://claude.ai/artifact/QPznrMRGdhDM7n3yidGF41 (компьютер и телефон), PDF для телефона — [mockups/home-mobile.pdf](mockups/home-mobile.pdf).
 
