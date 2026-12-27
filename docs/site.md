@@ -5,7 +5,7 @@
 ## Статус
 - **Копия создана 2026-12-19:** `dev.profcosmetica.by` на хостинге profcosmetica (hostfly, cPanel), своя база `profcos1_rxi41`, пароль на папку, защита `dev-copy-guard` в mu-plugins. Вход в админку — через Installatron → копия dev → «login». Своего домена, названия и аккаунта hostfly пока нет.
 - Чек-лист «первые 15 минут» ([plan.md](plan.md)) выполнен 2026-12-23: почта, Telegram, bePaid, фиды, Google for WooCommerce, аналитика и счётчики на копии выключены. Весь свой код — в Code Snippets (WPCode нет). Виджеты, стёртые при клонировании, восстановлены из базы profcosmetica 2026-12-27. Префикс таблиц копии — `yasw_` (на profcosmetica `wp_`). Регионы и WCML удалены 2026-12-27 ([regions-removal.md](regions-removal.md)): продажа только в Беларусь, зоны RU / GE удалены, сниппеты доставки — версии из репозитория. Дальше — остаток этапа 2 и ~40 сниппетов profcosmetica, которых нет в перечне.
-- Дизайн: палитра и шрифт Manrope утверждены — [design.md](design.md).
+- Дизайн: палитра и шрифт Manrope утверждены — [design.md](design.md). На копии идёт настройка по [design-setup.md](design-setup.md): палитра Blocksy и кнопки готовы (27.12), дальше шрифт, шапка, Elementor, CSS.
 
 ## Напоминания
 _(пока нет)_
