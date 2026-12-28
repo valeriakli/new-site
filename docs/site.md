@@ -65,6 +65,10 @@ _(пока нет)_
 | [prof-delivery-info](../snippets/prof-delivery-info.php) | Блок «Доставка и оплата»: вкладка товара, под товарами в категориях, шорткод | готов, вынесен из prof-multiregion; тексты и адрес самовывоза — уточнить у Оли; на копии с 27.12 |
 | [prof-card-instock](../snippets/prof-card-instock.php) | Метка «В наличии» под ценой в карточке | готов, Manrope и новые цвета; вставить на копию |
 | [prof-mobile-listing-order](../snippets/prof-mobile-listing-order.php) | Телефон: товары выше ИИ-подбора, фильтр свёрнут в кнопку | готов, Manrope и новые цвета; вставить на копию |
+| [prof-light-contact-widget](../snippets/prof-light-contact-widget.php) | Кнопка «Помощь с подбором» вместо Bit Assist | готов, новые цвета; вставить на копию; имя консультанта и контакты — ещё profcosmetica |
+| [prof-mobile-pdp](../snippets/prof-mobile-pdp.php) | Телефон: страница товара, панель «В корзину» внизу | готов, новые цвета; вставить на копию; условия доставки — уточнить у Оли |
+| [prof-pdp-ajax-cart](../snippets/prof-pdp-ajax-cart.php) | Страница товара: «В корзину» без перезагрузки | готов, новые цвета; вставить на копию |
+| [prof-psi-fixes](../snippets/prof-psi-fixes.php) | Мелкие правки PageSpeed: лишние стили, скрипты, WOOF | на копии, без изменений |
 
 ## Выключенные
 | Сниппет | Что делал | Почему выключен |
