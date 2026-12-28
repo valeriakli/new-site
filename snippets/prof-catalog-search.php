@@ -1,7 +1,7 @@
 <?php
 /**
  * Название:      prof-catalog-search (на сайте — «Поиск товаров в каталоге»)
- * Что делает:    Над товарами в каталоге /products/, категориях и брендах — поле «Поиск товаров...»
+ * Что делает:    Над товарами в каталоге /products/, категориях и брендах — поле «Поиск по названию или бренду...»
  *                с лупой и кнопкой «Найти» (на телефоне — без кнопки, поиск по лупе или Enter).
  *                Ищет внутри текущей страницы каталога (параметр ?pc_q=): в категории — по категории,
  *                в бренде — по бренду; остальные параметры адреса (фильтры) сохраняются.
@@ -13,7 +13,7 @@
  *                несуществующее слово — «товары не найдены». На новом сайте ещё не проверен.
  * Источник:      profcosmetica/snippets/prof-catalog-search.php — код без изменений, кроме цветов; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
  * Цвета:        2026-12-21 — палитра нового сайта (docs/design.md): акцент #F792C3 только фоном и рамкой, текст #393939 (в т.ч. на розовых кнопках).
- * Обновлён:      2026-12-21
+ * Обновлён:      2026-12-28 (возвращена подсказка в поле из версии profcosmetica от 07.12)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,7 +36,7 @@ add_action( 'woocommerce_archive_description', function () {
         <div class="pc-shop-search__row">
             <div class="pc-shop-search__field">
                 <input type="search" name="pc_q" value="<?php echo esc_attr( $value ); ?>"
-                       placeholder="Поиск товаров..." aria-label="Поиск товаров">
+                       placeholder="Поиск по названию или бренду..." aria-label="Поиск товаров по названию или бренду">
                 <button type="submit" class="pc-shop-search__icon" aria-label="Найти">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>

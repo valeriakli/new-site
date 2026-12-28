@@ -29,7 +29,7 @@ _(пока нет)_
 | [prof-filter-cat-order](../snippets/prof-filter-cat-order.php) | Порядок категорий верхнего уровня в фильтре WOOF | готов |
 | [prof-filter-cats-api](../snippets/prof-filter-cats-api.php) | REST-дерево категорий для скрипта фильтра | готов |
 | [prof-woof-settings](../snippets/prof-woof-settings.php) | Настройки WOOF: пустые варианты, подкатегории | готов |
-| [prof-catalog-per-page](../snippets/prof-catalog-per-page.php) | Товаров на странице: телефон 16, компьютер 15 | готов |
+| [prof-catalog-per-page](../snippets/prof-catalog-per-page.php) | Товаров на странице: телефон 16, компьютер 24 | готов |
 | [prof-cat-bottom-text](../snippets/prof-cat-bottom-text.php) | Текст ACF внизу категории | готов |
 | [prof-brand-description](../snippets/prof-brand-description.php) | Логотип и описание на странице бренда | готов |
 | [prof-sale-category-sync](../snippets/prof-sale-category-sync.php) | Категория «Акции» = товары со скидкой | готов |
@@ -59,15 +59,15 @@ _(пока нет)_
 | [prof-cart-guard](../snippets/prof-cart-guard.php) | Защита корзины от ботов: чёрный список стран, лимит добавлений не из BY | готов; на копии с 27.12 |
 | [prof-menu-brands](../snippets/prof-menu-brands.php) | Подменю всех брендов под «Бренды» | готов |
 | [prof-product-brand](../snippets/prof-product-brand.php) | Строка «Бренд, страна» на странице товара | готов |
-| [prof-brands-page](../snippets/prof-brands-page.php) | Страница /brands/: поиск, буквы, фильтры | готов, цвета новые; на копии не проверен |
-| [prof-home-categories](../snippets/prof-home-categories.php) | Категории на главной, подкатегории по клику | готов, цвета новые; на копии не проверен |
-| [prof-catalog-search](../snippets/prof-catalog-search.php) | Поиск внутри текущего каталога | готов, цвета новые; на копии не проверен |
+| [prof-brands-page](../snippets/prof-brands-page.php) | Страница /brands/: поиск, буквы, фильтры | готов, цвета новые; на копии с 28.12, вид проверен |
+| [prof-home-categories](../snippets/prof-home-categories.php) | Категории на главной, подкатегории по клику | готов, цвета новые; на копии с 28.12, обновить (пустые категории скрыть) |
+| [prof-catalog-search](../snippets/prof-catalog-search.php) | Поиск внутри текущего каталога | готов, цвета новые; на копии с 28.12, обновить (подсказка в поле) |
 | [prof-delivery-info](../snippets/prof-delivery-info.php) | Блок «Доставка и оплата»: вкладка товара, под товарами в категориях, шорткод | готов, вынесен из prof-multiregion; тексты и адрес самовывоза — уточнить у Оли; на копии с 27.12 |
-| [prof-card-instock](../snippets/prof-card-instock.php) | Метка «В наличии» под ценой в карточке | готов, Manrope и новые цвета; на копии с 28.12, вид не проверен |
-| [prof-mobile-listing-order](../snippets/prof-mobile-listing-order.php) | Телефон: товары выше ИИ-подбора, фильтр свёрнут в кнопку | готов, Manrope и новые цвета; на копии с 28.12, вид не проверен |
-| [prof-light-contact-widget](../snippets/prof-light-contact-widget.php) | Кнопка «Помощь с подбором» вместо Bit Assist | готов, новые цвета; на копии с 28.12, вид не проверен; имя консультанта и контакты — ещё profcosmetica |
-| [prof-mobile-pdp](../snippets/prof-mobile-pdp.php) | Телефон: страница товара, панель «В корзину» внизу | готов, новые цвета; на копии с 28.12, вид не проверен; условия доставки — уточнить у Оли |
-| [prof-pdp-ajax-cart](../snippets/prof-pdp-ajax-cart.php) | Страница товара: «В корзину» без перезагрузки | готов, новые цвета; на копии с 28.12, вид не проверен |
+| [prof-card-instock](../snippets/prof-card-instock.php) | Метка «В наличии» под ценой в карточке | готов, Manrope и новые цвета; на копии с 28.12, вид проверен |
+| [prof-mobile-listing-order](../snippets/prof-mobile-listing-order.php) | Телефон: товары выше ИИ-подбора, фильтр свёрнут в кнопку | готов, Manrope и новые цвета; на копии с 28.12, вид проверен |
+| [prof-light-contact-widget](../snippets/prof-light-contact-widget.php) | Кнопка «Помощь с подбором» вместо Bit Assist | готов, новые цвета; на копии с 28.12, вид проверен; имя консультанта и контакты — ещё profcosmetica |
+| [prof-mobile-pdp](../snippets/prof-mobile-pdp.php) | Телефон: страница товара, панель «В корзину» внизу | готов, новые цвета; на копии с 28.12, вид проверен; условия доставки — уточнить у Оли |
+| [prof-pdp-ajax-cart](../snippets/prof-pdp-ajax-cart.php) | Страница товара: «В корзину» без перезагрузки | готов, новые цвета; на копии с 28.12, вид проверен |
 | [prof-psi-fixes](../snippets/prof-psi-fixes.php) | Мелкие правки PageSpeed: лишние стили, скрипты, WOOF | на копии, без изменений |
 
 ## Дочерняя тема

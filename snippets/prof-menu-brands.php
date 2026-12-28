@@ -8,7 +8,7 @@
  * Зависимости:   Perfect Brands for WooCommerce (таксономия pwb-brand), тема Blocksy (класс
  *                menu-item-has-children для подменю).
  * Источник:      profcosmetica/snippets/prof-menu-brands.php — код без изменений; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
- * Обновлён:      2026-11-25
+ * Обновлён:      2026-12-28 (v2 profcosmetica от 09.12: без предупреждений Undefined property $current в логе)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -71,6 +71,11 @@ function add_pwb_brands_submenu_blocksy($items, $args) {
                         'attr_title' => '',
                         'description' => '',
                         'xfn' => '',
+                        'post_parent' => 0,
+                        // Свойства «текущего пункта»: ядро их нашим пунктам не ставит.
+                        'current' => false,
+                        'current_item_ancestor' => false,
+                        'current_item_parent' => false,
                     ];
 
                     $new_items[] = $new_item;

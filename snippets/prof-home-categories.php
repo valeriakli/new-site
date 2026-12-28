@@ -13,7 +13,7 @@
  * Зависимости:   WooCommerce (product_cat, миниатюры категорий).
  * Источник:      profcosmetica/snippets/prof-home-categories.php — код без изменений, кроме цветов; убраны упоминания регионов в шапке (префиксы /ru/, /ge/ ставил prof-multiregion).
  * Цвета:        2026-12-21 — палитра нового сайта (docs/design.md): акцент #F792C3 только фоном и рамкой, текст #393939 (в т.ч. на розовых кнопках).
- * Обновлён:      2026-12-21
+ * Обновлён:      2026-12-28 (пустые категории скрыты — правка profcosmetica от 13.12)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function product_categories_with_subcategories() {
     $terms = get_terms([
         'taxonomy' => 'product_cat',
-        'hide_empty' => false,
+        'hide_empty' => true, // пустые категории не показываем (с подкатегориями, где есть товары, — остаются)
         'parent' => 0,
     ]);
 
@@ -54,7 +54,7 @@ function product_categories_with_subcategories() {
         // Подкатегории этой категории (если их нет — ссылка на саму категорию)
         $children = get_terms([
             'taxonomy' => 'product_cat',
-            'hide_empty' => false,
+            'hide_empty' => true, // пустые категории не показываем (с подкатегориями, где есть товары, — остаются)
             'parent' => $term->term_id,
         ]);
         if (empty($children) || is_wp_error($children)) {
@@ -192,7 +192,7 @@ function get_subcategories_ajax() {
     $parent_id = intval($_GET['parent']);
     $terms = get_terms([
         'taxonomy' => 'product_cat',
-        'hide_empty' => false,
+        'hide_empty' => true, // пустые категории не показываем (с подкатегориями, где есть товары, — остаются)
         'parent' => $parent_id,
     ]);
 
