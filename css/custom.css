@@ -3,7 +3,7 @@
    Где на сайте: «Внешний вид» → «Настроить» → «Дополнительные стили» (Additional CSS).
    Источник: profcosmetica/css/custom.css от 2026-12-13 — цвета заменены палитрой
    docs/design.md, убраны правила переключателя регионов и WCML.
-   Обновлено: 2026-12-27
+   Обновлено: 2026-12-28 (стрелки фильтра)
 
    Правила:
    - Это главная копия. Меняем здесь, потом копируем на сайт целиком.
@@ -441,6 +441,12 @@ div.is-ajax-search-result { background: var(--color-bg) !important; padding: 2px
 .woof_term_1416,
 .woof_term_1500 { display: none; } /* скрытые пункты фильтра; лучше исключить их в настройках WOOF */
 .woof_list label { margin-bottom: 0; margin-top: 5px; }
+/* Стрелки подкатегорий: тёмные вместо сиреневых картинок из настроек WOOF */
+.woof_childs_list_opener span.woof_is_closed,
+.woof_childs_list_opener span.woof_is_opened {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2 4.5l4.5 4.5L11 4.5' fill='none' stroke='%23393939' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+.woof_childs_list_opener span.woof_is_opened { transform: rotate(180deg); }
 .widget-woof .woof_show_filter_for_mobile { top: calc(0% + 100px) !important; }
 .woof_hide_mobile_filter { text-align: right; }
 .woof_submit_search_form_container { justify-content: space-around; flex-wrap: wrap; gap: 10px; }
