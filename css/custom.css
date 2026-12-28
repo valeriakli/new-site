@@ -3,7 +3,7 @@
    Где на сайте: «Внешний вид» → «Настроить» → «Дополнительные стили» (Additional CSS).
    Источник: profcosmetica/css/custom.css от 2026-12-13 — цвета заменены палитрой
    docs/design.md, убраны правила переключателя регионов и WCML.
-   Обновлено: 2026-12-28 (стрелки фильтра)
+   Обновлено: 2026-12-28 (стрелки фильтра; раздел 12: «Акция», характеристики, cookies, ИИ-подбор)
 
    Правила:
    - Это главная копия. Меняем здесь, потом копируем на сайт целиком.
@@ -227,7 +227,7 @@ div.is-ajax-search-result { background: var(--color-bg) !important; padding: 2px
     padding: 10px;
 }
 .cat-cube {
-    background: #fff;
+    background: var(--color-bg);
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
@@ -788,3 +788,56 @@ div.product-entry-wrapper.is-width-constrained > div.summary.entry-summary.entry
 /* ---------- 11. Личный кабинет ---------- */
 
 tr:has(.order-actions--heading) { display: none; }
+
+
+/* ---------- 12. Плагины и сниппеты в новой палитре ----------
+   Цвета перекрываем здесь, чтобы не править код плагинов. */
+
+/* Метка «Акция» на товарах */
+.onsale { background: #BDEFBE !important; color: var(--color-3) !important; }
+
+/* Таблица «Характеристики» на странице товара */
+.prof-specs-box { background: var(--color-bg) !important; border-color: #E5E5E5 !important; }
+.prof-specs-box .prof-specs th,
+.prof-specs-box .prof-specs td { border-color: #E5E5E5 !important; }
+
+/* Баннер и окно настроек cookies (плагин profcosmetica-cookie-consent) */
+body #pcc-banner, body #pcc-settings { border-color: #E5E5E5; box-shadow: 0 12px 45px rgba(57, 57, 57, .15); }
+body #pcc-banner h2, body #pcc-settings h2 { color: var(--color-3); font-family: Manrope, Arial, sans-serif; }
+body #pcc-banner a, body #pcc-settings a { color: var(--color-3); text-decoration-color: var(--color-2); }
+body #pcc-banner button, body #pcc-settings button {
+    border-color: var(--color-3);
+    border-radius: 100px;
+    color: var(--color-3);
+    font-family: Manrope, Arial, sans-serif;
+}
+body #pcc-banner button:hover, body #pcc-settings button:hover { background: var(--color-1); }
+body #pcc-banner button.pcc-primary, body #pcc-settings button.pcc-primary { background: var(--color-2); border-color: var(--color-2); color: var(--color-3); }
+body #pcc-banner button.pcc-primary:hover, body #pcc-settings button.pcc-primary:hover { background: var(--color-6); border-color: var(--color-6); }
+body #pcc-settings::backdrop { background: rgba(57, 57, 57, .5); }
+body #pcc-settings .pcc-close { background: transparent; color: var(--color-5); }
+body #pcc-settings .pcc-row { border-color: #E5E5E5; }
+body #pcc-settings .pcc-row small, body #pcc-settings .pcc-note, body #pcc-settings .pcc-required { color: var(--color-5); }
+body #pcc-settings input[type=checkbox] { accent-color: var(--color-2); }
+body #pcc-banner button:focus-visible, body #pcc-settings button:focus-visible, body #pcc-settings input:focus-visible { outline-color: var(--color-3); }
+
+/* Блок «Персональный подбор» (плагин Profcosmetica AI Подбор; останется ли — решает Оля) */
+body .pc-ai-promo {
+    --pc-purple: #F792C3;
+    --pc-purple-dark: #393939;
+    --pc-line: #E5E5E5;
+    background: var(--color-bg);
+    box-shadow: none;
+    color: var(--color-3);
+    font-family: Manrope, Arial, sans-serif;
+}
+body .pc-ai-promo h2, body .pc-ai-promo .pc-ai-promo__lead { color: var(--color-3); font-family: Manrope, Arial, sans-serif; }
+body .pc-ai-promo .pc-ai-promo__note { color: var(--color-5); }
+body .pc-ai-promo .pc-ai-promo__input { color: var(--color-3) !important; font-family: Manrope, Arial, sans-serif !important; }
+body .pc-ai-promo .pc-ai-promo__input:focus { box-shadow: 0 0 0 3px rgba(247, 146, 195, .25) !important; }
+body .pc-ai-promo .pc-ai-promo__submit,
+body .pc-ai-promo__top-link { background: var(--color-2); color: var(--color-3) !important; font-family: Manrope, Arial, sans-serif; box-shadow: none; }
+body .pc-ai-promo .pc-ai-promo__submit { border-radius: 100px; }
+body .pc-ai-promo .pc-ai-promo__submit:hover,
+body .pc-ai-promo__top-link:hover,
+body .pc-ai-promo__top-link:focus-visible { background: var(--color-6); box-shadow: none; }
