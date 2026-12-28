@@ -91,7 +91,8 @@ add_action( 'woocommerce_archive_description', function () {
 }, 25 );
 
 /**
- * Font fallback metrics and WOOF mobile container / icon sizing to prevent CLS.
+ * WOOF mobile container / icon sizing to prevent CLS.
+ * 2026-12-28: removed Montserrat font override, the font now comes from Blocksy settings (Manrope).
  */
 add_action( 'wp_head', function () {
     if ( is_admin() ) {
@@ -99,8 +100,6 @@ add_action( 'wp_head', function () {
     }
     ?>
 <style id="prof-cls-fix">
-@font-face{font-family:'Montserrat Fallback';src:local('Arial'),local('Roboto'),local('Helvetica Neue');size-adjust:112%;ascent-override:86%;descent-override:22%;line-gap-override:0%}
-html:root{--theme-font-family:'Montserrat','Montserrat Fallback',sans-serif;--theme-button-font-family:'Montserrat','Montserrat Fallback',sans-serif}
 .woof_show_mobile_filter_container{display:none}
 @media (max-width:999.98px){body:has(.woof_show_mobile_filter) .woof_show_mobile_filter_container{display:flex;align-items:center;min-height:36px}}
 .woof_show_mobile_filter img,.woof_hide_mobile_filter img{width:30px;height:30px;aspect-ratio:1/1;object-fit:contain}

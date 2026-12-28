@@ -6,7 +6,7 @@
 - Blocksy: Manrope в типографике и меню; шапка в новой палитре (меню, корзина, кнопка «КАТАЛОГ», мобильное меню и его панель), в обычном и прозрачном режиме.
 - В «Дополнительные стили» вставлен `css/custom.css`: пункты мобильного меню светло-розовые.
 - Manrope не загружался из-за сниппета prof-font-async (убирал CSS шрифтов темы) — выключен, код в `snippets/_off/`; к запуску нужна версия для Manrope.
-- Elementor: глобальные цвета и шрифты заданы (были стандартные). Основной текст держит в Montserrat стиль `prof-cls-fix` (`--theme-font-family`) — в сниппетах его нет, искать в дочерней теме или mu-plugins. `prof-psi-fixes` сохранён без изменений.
+- Elementor: глобальные цвета и шрифты заданы (были стандартные). Основной текст держит в Montserrat стиль `prof-cls-fix` (`--theme-font-family`) — он в `functions.php` дочерней темы; файл сохранён в `theme/blocksy-child/`, две строки про Montserrat убраны (на копию ещё не вставлен). `prof-psi-fixes` сохранён без изменений.
 - Сохранены с копии `prof-card-instock` и `prof-mobile-listing-order`, `prof-light-contact-widget`, `prof-mobile-pdp`, `prof-pdp-ajax-cart`: Manrope и новая палитра, логика не менялась; на копию ещё не вставлены.
 - Открыто: подвал и часть текста не в Manrope; фиолетовые остались кнопка «Найти» (ждёт `prof-catalog-search`), блок «Персональный подбор», окна купонов и cookies. Файлы: `docs/design-setup.md`, `docs/site.md`.
 
