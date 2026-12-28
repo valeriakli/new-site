@@ -63,6 +63,8 @@ _(пока нет)_
 | [prof-home-categories](../snippets/prof-home-categories.php) | Категории на главной, подкатегории по клику | готов, цвета новые; на копии не проверен |
 | [prof-catalog-search](../snippets/prof-catalog-search.php) | Поиск внутри текущего каталога | готов, цвета новые; на копии не проверен |
 | [prof-delivery-info](../snippets/prof-delivery-info.php) | Блок «Доставка и оплата»: вкладка товара, под товарами в категориях, шорткод | готов, вынесен из prof-multiregion; тексты и адрес самовывоза — уточнить у Оли; на копии с 27.12 |
+| [prof-card-instock](../snippets/prof-card-instock.php) | Метка «В наличии» под ценой в карточке | готов, Manrope и новые цвета; вставить на копию |
+| [prof-mobile-listing-order](../snippets/prof-mobile-listing-order.php) | Телефон: товары выше ИИ-подбора, фильтр свёрнут в кнопку | готов, Manrope и новые цвета; вставить на копию |
 
 ## Выключенные
 | Сниппет | Что делал | Почему выключен |
