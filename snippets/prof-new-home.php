@@ -236,6 +236,8 @@ function prof_nh_css() {
 	return <<<'CSS'
 html:has(.ph-home){overflow-x:clip}
 body:has(.ph-home) #main .hero-section{display:none}
+/* Блок «Персональный подбор» плагин ИИ-подбора сам ставит на главную; здесь он скрыт, на других страницах остаётся */
+body:has(.ph-home) :is(.pc-ai-promo-mount,.pc-ai-promo){display:none!important}
 #main:has(.ph-home) [data-vertical-spacing]{padding-top:0;padding-bottom:0}
 .ph-home{--ph-top:0px;width:100vw!important;max-width:none!important;margin:0 calc(50% - 50vw)!important;padding:var(--ph-top) 0 80px;color:#393939;font-family:Manrope,Arial,sans-serif;overflow-x:clip}
 .ph-home *{box-sizing:border-box}
