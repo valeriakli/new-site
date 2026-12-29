@@ -333,19 +333,21 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-split__text{gap:16px;padding:26px 20px}
 .ph-split__text p{font-size:15px}
 .ph-photo{min-height:0;aspect-ratio:1}
-/* Телефон, первый блок: цельный розовый, сверху портрет, под ним текст; низ фото уходит в фон.
+/* Телефон, первый блок: цельный розовый, слева заголовок, справа портрет, ниже подзаголовок и кнопки.
+   --ph-pic — высота верхней зоны; на узких экранах меньше, чтобы заголовок не заходил на лицо.
    Слои: фон, волнистый круг за головой, портрет, текст. Портрет и круг заданы в % от зоны фото (--ph-pic). */
-.ph-hero{--ph-pic:258px;position:relative;padding-top:calc(var(--ph-pic)*.965);background:#FFC6E5}
+.ph-hero{--ph-pic:min(258px,62.8vw - 22px);position:relative;background:#FFC6E5}
 .ph-hero .ph-photo{position:absolute;inset:0 0 auto;height:var(--ph-pic);aspect-ratio:auto}
 .ph-hero .ph-photo img{top:-.8%;height:119%;-webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,.8) 79%,rgba(0,0,0,.25) 82.5%,transparent 85%);mask-image:linear-gradient(#000 74%,rgba(0,0,0,.8) 79%,rgba(0,0,0,.25) 82.5%,transparent 85%)}
 .ph-hero .ph-photo:not(.ph-photo--empty) svg{left:auto;right:0;top:5.5%;width:auto;height:90%;aspect-ratio:1;transform:translateX(10%)}
 .ph-hero .ph-photo:not(.ph-photo--empty) svg path{fill:#fff;fill-opacity:.5}
 .ph-hero .ph-split__text{position:relative;z-index:1;align-items:stretch;justify-content:flex-start;gap:0;padding:0 18px 20px}
-.ph-hero h1{font-size:clamp(26px,7vw,34px);line-height:1.1}
-.ph-hero .ph-split__text p{margin-top:10px;font-size:15px;line-height:1.35}
+/* width:min-content — каждое слово с новой строки: 4 строки без привязки к тексту */
+.ph-hero h1{display:grid;align-content:center;width:min-content;min-height:var(--ph-pic);font-size:clamp(17px,6.41vw - 3.1px,30px);line-height:1.12;letter-spacing:-.025em}
+.ph-hero .ph-split__text p{margin-top:14px;font-size:15px;line-height:1.35}
 .ph-lead{display:none}
 .ph-lead-short{display:inline}
-.ph-hero .ph-buttons{flex-wrap:nowrap;gap:10px;margin-top:14px}
+.ph-hero .ph-buttons{flex-wrap:nowrap;gap:10px;margin-top:18px}
 .ph-hero .ph-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-width:1.5px}
 .ph-home .ph-hero a.ph-btn--main{flex:1;border-color:#393939;background:#393939;color:#fff}
 .ph-home .ph-hero a.ph-btn--main:hover{border-color:#1F1F1F;background:#1F1F1F;color:#fff}
