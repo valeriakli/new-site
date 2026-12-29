@@ -7,8 +7,9 @@
  *                Товары, категории и бренды берутся из магазина сами; пустой блок не выводится.
  *                Кнопка корзины у простых товаров добавляет без перезагрузки, у остальных ведёт на товар.
  *                Фото: [prof_new_home photo="123" photo_about="124"] — номер картинки в Медиафайлах или
- *                её адрес. Чёрно-белыми они становятся сами. Для первого
- *                блока — портрет без фона (images/home/home-hero-cut.webp), за ним розовый волнистый круг. Без фото — пастельная заглушка с волнистыми кругами.
+ *                её адрес. Для первого
+ *                блока — портрет без фона (images/home/home-hero-glow.webp), цветной, прижат вправо, за ним розовый волнистый круг;
+ *                фото «о нас» становится чёрно-белым само. Без фото — пастельная заглушка с волнистыми кругами.
  *                Тексты и число товаров — в prof_nh_config() ниже.
  * Где активен:   только страница с шорткодом; стили и скрипт выводятся вместе с ним.
  * Где проверено: 2026-12-29 — локальный WordPress с Blocksy, WooCommerce и тестовыми товарами (ширина 1440, 820, 390);
@@ -255,8 +256,8 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-photo{position:relative;min-height:320px;overflow:hidden;background:#E5E5E5}
 .ph-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 .ph-hero .ph-photo:not(.ph-photo--empty){background:none}
-.ph-hero .ph-photo img{object-position:50% 25%}
-.ph-hero .ph-photo:not(.ph-photo--empty) svg{position:absolute;width:min(88%,560px);left:54%;top:50%;transform:translate(-50%,-50%)}
+.ph-hero .ph-photo img{inset:3% 0 auto auto;width:auto;height:107%;max-width:none;filter:saturate(.88)}
+.ph-hero .ph-photo:not(.ph-photo--empty) svg{position:absolute;width:min(88%,560px);left:58%;top:50%;transform:translate(-50%,-50%)}
 .ph-photo--empty{background:#D8F0FC}
 .ph-photo--empty svg{position:absolute;width:52%}
 .ph-photo--empty svg:nth-child(1){left:-6%;top:-8%}
