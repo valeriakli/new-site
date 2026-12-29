@@ -69,7 +69,7 @@ _(пока нет)_
 | [prof-mobile-pdp](../snippets/prof-mobile-pdp.php) | Телефон: страница товара, панель «В корзину» внизу | готов, новые цвета; на копии с 28.12, вид проверен; условия доставки — уточнить у Оли |
 | [prof-pdp-ajax-cart](../snippets/prof-pdp-ajax-cart.php) | Страница товара: «В корзину» без перезагрузки | готов, новые цвета; на копии с 28.12, вид проверен |
 | [prof-psi-fixes](../snippets/prof-psi-fixes.php) | Мелкие правки PageSpeed: лишние стили, скрипты, WOOF | на копии, без изменений |
-| [prof-new-home](../snippets/prof-new-home.php) | Новая главная целиком, шорткод `[prof_new_home]` | готов; на копию ещё не вставлен; фото — в `images/home/` |
+| [prof-new-home](../snippets/prof-new-home.php) | Новая главная целиком, шорткод `[prof_new_home]` | на копии с 29.12 (`/glavnaya-novaya/`), обновить (портрет без фона); фото — в `images/home/` |
 
 ## Дочерняя тема
 - [functions.php](../theme/blocksy-child/functions.php) (Blocksy Child) — размеры картинок, отключение лишних стилей, место под фильтр. Вставляется целиком, вместе с `<?php`. 28.12 убран принудительный Montserrat, на копии с 28.12.
