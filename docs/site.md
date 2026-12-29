@@ -70,7 +70,7 @@ _(пока нет)_
 | [prof-pdp-ajax-cart](../snippets/prof-pdp-ajax-cart.php) | Страница товара: «В корзину» без перезагрузки | готов, новые цвета; на копии с 28.12, вид проверен |
 | [prof-psi-fixes](../snippets/prof-psi-fixes.php) | Мелкие правки PageSpeed: лишние стили, скрипты, WOOF | на копии, без изменений |
 | [prof-new-home](../snippets/prof-new-home.php) | Новая главная целиком, шорткод `[prof_new_home]` | на копии с 29.12, назначена главной (старая — страница 964, не удалять), обновить (скрыт блок ИИ-подбора); фото — в `images/home/` |
-| [prof-home-coupon-popup](../snippets/prof-home-coupon-popup.php) | Окно купонов 2 / 3 / 5 % на главной | готов, новый дизайн; на копии заменить «попап баннер купоны» |
+| [prof-home-coupon-popup](../snippets/prof-home-coupon-popup.php) | Окно купонов 2 / 3 / 5 % на главной, клик копирует купон | готов, новый дизайн; на копии заменить «попап баннер купоны» |
 
 ## Дочерняя тема
 - [functions.php](../theme/blocksy-child/functions.php) (Blocksy Child) — размеры картинок, отключение лишних стилей, место под фильтр. Вставляется целиком, вместе с `<?php`. 28.12 убран принудительный Montserrat, на копии с 28.12.

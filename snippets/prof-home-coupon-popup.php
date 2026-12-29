@@ -3,6 +3,7 @@
  * Название:      prof-home-coupon-popup (на сайте — «попап баннер купоны»)
  * Что делает:    Окно на главной «дарим скидку по купону»: 2% от 250 руб («2»), 3% от 350 руб («3»), 5% от 500 руб («5»)
  *                и оговорка про средства для волос и товары по акции. На телефоне выезжает снизу.
+ *                Клик по скидке (круг или купон) копирует купон, на плашке — «скопировано».
  *                Показывается через 8 секунд или когда страницу пролистали на пол-экрана, не чаще раза в 7 дней
  *                (localStorage, ключ prof_coupon_popup). Пока открыт баннер cookies, меню или другое окно — ждёт.
  *                Закрывается крестиком, кнопкой «за покупками», кликом по фону, Esc.
@@ -22,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function prof_hcp_config() {
 	return array(
 		'title'   => 'дарим скидку по купону',
-		'lead'    => 'Введите купон при оформлении заказа',
+		'lead'    => 'Нажмите на купон, чтобы скопировать, и введите его при оформлении заказа',
 		// процент, сумма заказа, купон, цвет круга
 		'coupons' => array(
 			array( 2, 250, '2', '#BEDBED' ),
@@ -61,17 +62,23 @@ add_action( 'wp_footer', function () {
 #prof-hcp .hcp-box{position:relative;width:100%;max-width:640px;max-height:100%;overflow:auto;padding:44px 40px 36px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 20px 60px rgba(57,57,57,.25);outline:0}
 #prof-hcp h2{margin:0 0 8px;font-family:inherit;font-size:32px;line-height:1.2;font-weight:700;letter-spacing:normal;text-transform:none;text-wrap:balance;color:#393939}
 #prof-hcp p{margin:0}
-#prof-hcp .hcp-lead{margin-bottom:26px;font-size:16px;line-height:1.45}
+#prof-hcp .hcp-lead{margin-bottom:26px;text-wrap:balance;font-size:16px;line-height:1.45}
 #prof-hcp ul{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px;padding:0;list-style:none}
-#prof-hcp li{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;padding:0}
+#prof-hcp li{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;padding:0}
 #prof-hcp .hcp-pc{position:relative;display:grid;place-items:center;width:136px;height:136px}
 #prof-hcp .hcp-pc svg{position:absolute;inset:0;width:100%;height:100%}
 #prof-hcp .hcp-pc b{position:relative;font-size:40px;font-weight:700;line-height:1}
 #prof-hcp .hcp-sum{font-size:15px;line-height:1.4}
 #prof-hcp .hcp-sum b{font-size:17px;white-space:nowrap}
-#prof-hcp .hcp-code{padding:7px 16px;border-radius:100px;background:#F7F7F7;font-size:15px;line-height:1.3;white-space:nowrap}
+#prof-hcp .hcp-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #prof-hcp .hcp-note{margin-bottom:24px;font-size:13px;line-height:1.45;color:#767676}
 #prof-hcp button{min-height:0;margin:0;border:0;box-shadow:none;color:#393939;cursor:pointer}
+#prof-hcp .hcp-code{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:138px;padding:7px 14px;border-radius:100px;background:#F7F7F7;font:400 15px/1.3 Manrope,Arial,sans-serif;text-transform:none;letter-spacing:normal;white-space:nowrap;transition:background .2s}
+#prof-hcp .hcp-code::after{content:"";position:absolute;inset:0;border-radius:16px}
+#prof-hcp .hcp-code svg{flex:none}
+#prof-hcp li:hover .hcp-code{background:#FFC6E5}
+#prof-hcp li .hcp-code.is-done{background:#BDEFBE}
+#prof-hcp .hcp-code.is-done svg{display:none}
 #prof-hcp .hcp-btn{width:auto;padding:14px 34px;border-radius:100px;background:#F792C3;font:600 16px/1.25 Manrope,Arial,sans-serif;text-transform:none;letter-spacing:normal}
 #prof-hcp .hcp-btn:hover{background:#F47DB6}
 #prof-hcp .hcp-x{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:none}
@@ -90,9 +97,14 @@ add_action( 'wp_footer', function () {
 #prof-hcp .hcp-pc b{font-size:19px}
 #prof-hcp .hcp-sum{flex:1;font-size:13px}
 #prof-hcp .hcp-sum b{font-size:15px}
-#prof-hcp .hcp-code{padding:7px 12px;background:#fff;font-size:14px}
+#prof-hcp .hcp-code{min-width:118px;padding:7px 10px;background:#fff;font-size:14px}
 #prof-hcp .hcp-note{margin-bottom:16px;font-size:12px}
 #prof-hcp .hcp-btn{width:100%}
+}
+@media(max-width:359px){
+#prof-hcp li{gap:8px;padding-right:8px}
+#prof-hcp .hcp-pc{width:54px;height:54px}
+#prof-hcp .hcp-code{min-width:104px;padding:7px 6px;gap:5px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#prof-hcp,#prof-hcp .hcp-box{animation:none}}
 </style>
@@ -106,10 +118,11 @@ add_action( 'wp_footer', function () {
 			<li>
 				<span class="hcp-pc"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="<?php echo esc_attr( $row[3] ); ?>" d="<?php echo esc_attr( $path ); ?>"/></svg><b><?php echo (int) $row[0]; ?>%</b></span>
 				<span class="hcp-sum">при заказе<br><b>от <?php echo (int) $row[1]; ?> руб</b></span>
-				<span class="hcp-code">купон <b>«<?php echo esc_html( $row[2] ); ?>»</b></span>
+				<button type="button" class="hcp-code" data-code="<?php echo esc_attr( $row[2] ); ?>" aria-label="<?php echo esc_attr( 'Скопировать купон «' . $row[2] . '», скидка ' . $row[0] . '%' ); ?>"><span class="hcp-code-text">купон <b>«<?php echo esc_html( $row[2] ); ?>»</b></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button>
 			</li>
 		<?php endforeach; ?>
 		</ul>
+		<span class="hcp-live" role="status"></span>
 		<p class="hcp-note"><?php echo esc_html( $c['note'] ); ?></p>
 		<button type="button" class="hcp-btn"><?php echo esc_html( $c['button'] ); ?></button>
 	</div>
@@ -147,8 +160,43 @@ add_action( 'wp_footer', function () {
 		if (e.key !== 'Tab') { return; }
 		// Tab ходит только внутри окна
 		var x = pop.querySelector('.hcp-x'), btn = pop.querySelector('.hcp-btn'), now = document.activeElement;
-		if (e.shiftKey && now !== btn) { e.preventDefault(); btn.focus(); }
-		else if (!e.shiftKey && now !== x) { e.preventDefault(); x.focus(); }
+		if (e.shiftKey && (now === x || now === box)) { e.preventDefault(); btn.focus(); }
+		else if (!e.shiftKey && now === btn) { e.preventDefault(); x.focus(); }
+		else if (!pop.contains(now)) { e.preventDefault(); x.focus(); }
+	}
+	// Старые браузеры и страницы без https: копирование через временное поле.
+	function copyOld(code) {
+		var field = document.createElement('textarea'), ok = false;
+		field.value = code;
+		field.readOnly = true;
+		field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+		box.appendChild(field);
+		field.select();
+		field.setSelectionRange(0, code.length);
+		try { ok = document.execCommand('copy'); } catch (e) {}
+		field.remove();
+		return ok;
+	}
+	function copy(btn) {
+		var code = btn.dataset.code, text = btn.querySelector('.hcp-code-text'), live = pop.querySelector('.hcp-live');
+		function done() {
+			if (!btn.dataset.html) { btn.dataset.html = text.innerHTML; }
+			text.textContent = 'скопировано';
+			btn.classList.add('is-done');
+			live.textContent = 'Купон «' + code + '» скопирован';
+			clearTimeout(btn.hcpTimer);
+			btn.hcpTimer = setTimeout(function () {
+				text.innerHTML = btn.dataset.html;
+				btn.classList.remove('is-done');
+				live.textContent = '';
+			}, 2000);
+		}
+		function old() {
+			if (copyOld(code)) { done(); }
+			btn.focus({ preventScroll: true });
+		}
+		if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(code).then(done, old); }
+		else { old(); }
 	}
 	function start() {
 		if (started) { return; }
@@ -163,6 +211,8 @@ add_action( 'wp_footer', function () {
 	var timer = setTimeout(start, pop.dataset.delay * 1000);
 	window.addEventListener('scroll', onScroll, { passive: true });
 	pop.addEventListener('click', function (e) {
+		var code = e.target.closest('.hcp-code');
+		if (code) { copy(code); return; }
 		if (e.target === pop || e.target.closest('button')) { hide(); }
 	});
 })();
