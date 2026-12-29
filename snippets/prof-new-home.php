@@ -79,7 +79,9 @@ function prof_nh_photo( $photo, $eager ) {
 	}
 	if ( $img ) {
 		// В первом блоке — розовый волнистый круг за фото: виден, если у фото прозрачный фон.
-		return '<div class="ph-photo">' . ( $eager ? prof_nh_scallop( '#FFC6E5' ) : '' ) . $img . '</div>';
+		// На телефоне фото обрезается по этому же кругу (clipPath).
+		$circle = str_replace( '</svg>', '<clipPath id="ph-clip" clipPathUnits="objectBoundingBox"><path transform="scale(.005)" d="' . prof_nh_scallop_path() . '"/></clipPath></svg>', prof_nh_scallop( '#FFC6E5' ) );
+		return '<div class="ph-photo">' . ( $eager ? $circle : '' ) . $img . '</div>';
 	}
 	return '<div class="ph-photo ph-photo--empty">' . prof_nh_scallop( '#FFC6E5' ) . prof_nh_scallop( '#BEDBED' ) . prof_nh_scallop( '#C2E7C5' ) . '</div>';
 }
@@ -325,9 +327,12 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-split__text{gap:16px;padding:26px 20px}
 .ph-split__text p{font-size:15px}
 .ph-photo{min-height:0;aspect-ratio:1}
-.ph-hero .ph-photo{aspect-ratio:auto;height:250px}
-.ph-hero .ph-split__text{padding-bottom:10px}
-.ph-hero .ph-photo:not(.ph-photo--empty) svg{width:270px;left:calc(100% - 150px);top:52%}
+/* Телефон: всё по центру, портрет — внутри волнистого круга */
+.ph-hero .ph-split__text{align-items:center;padding-bottom:14px;text-align:center}
+.ph-hero .ph-buttons{justify-content:center}
+.ph-hero .ph-photo{aspect-ratio:auto;height:304px}
+.ph-hero .ph-photo:not(.ph-photo--empty) svg{width:280px;height:280px;left:50%;top:0;transform:translateX(-50%)}
+.ph-hero .ph-photo img{inset:0 auto auto 50%;width:280px;height:280px;padding:0 0 0 64px;object-fit:cover;object-position:50% 0;transform:translateX(-50%);clip-path:url(#ph-clip)}
 .ph-about{margin-top:56px}
 .ph-about .ph-photo{order:-1;aspect-ratio:3/2}
 .ph-circles{flex-wrap:wrap;gap:4px 14px}
