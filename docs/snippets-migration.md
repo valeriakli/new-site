@@ -82,7 +82,7 @@
 ## 6. Перенести, заменив контакты (3)
 | Сниппет | Что заменить |
 |---|---|
-| prof-cart-telegram | Ссылка на менеджера в Telegram |
+| [prof-cart-telegram](../snippets/prof-cart-telegram.php) | Готов 2026-12-29, новый дизайн; ссылка на менеджера — ждёт контакта нового сайта |
 | prof-hide-price | Ссылка «Узнать цену» в Telegram |
 | prof-email-post-notice | Телефон в письме (ждёт вставки) |
 
