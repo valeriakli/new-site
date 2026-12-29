@@ -71,7 +71,7 @@ _(пока нет)_
 | [prof-psi-fixes](../snippets/prof-psi-fixes.php) | Мелкие правки PageSpeed: лишние стили, скрипты, WOOF | на копии, без изменений |
 | [prof-new-home](../snippets/prof-new-home.php) | Новая главная целиком, шорткод `[prof_new_home]` | на копии с 29.12, назначена главной (старая — страница 964, в черновике до запуска), обновить (скрыт блок ИИ-подбора); фото — в `images/home/` |
 | [prof-home-coupon-popup](../snippets/prof-home-coupon-popup.php) | Окно купонов 2 / 3 / 5 % на главной, клик копирует купон | на копии с 29.12, показ проверен; ждёт ответа на баннер cookies |
-| [prof-cart-telegram](../snippets/prof-cart-telegram.php) | Блок «Не нашли нужную позицию?» в мини-корзине | готов, новый дизайн; на копии заменить; Telegram — ещё profcosmetica |
+| [prof-cart-telegram](../snippets/prof-cart-telegram.php) | Блок «Не нашли нужную позицию?» в мини-корзине | на копии с 29.12, вид проверен; Telegram — ещё profcosmetica |
 
 ## Дочерняя тема
 - [functions.php](../theme/blocksy-child/functions.php) (Blocksy Child) — размеры картинок, отключение лишних стилей, место под фильтр. Вставляется целиком, вместе с `<?php`. 28.12 убран принудительный Montserrat, на копии с 28.12.
