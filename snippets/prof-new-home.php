@@ -325,6 +325,9 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-split__text{gap:16px;padding:26px 20px}
 .ph-split__text p{font-size:15px}
 .ph-photo{min-height:0;aspect-ratio:1}
+.ph-hero .ph-photo{aspect-ratio:auto;height:250px}
+.ph-hero .ph-split__text{padding-bottom:10px}
+.ph-hero .ph-photo:not(.ph-photo--empty) svg{width:270px;left:calc(100% - 150px);top:52%}
 .ph-about{margin-top:56px}
 .ph-about .ph-photo{order:-1;aspect-ratio:3/2}
 .ph-circles{flex-wrap:wrap;gap:4px 14px}
