@@ -30,9 +30,8 @@ function prof_nh_config() {
 		'title_bold'  => 'профессиональная косметика',
 		'title_rest'  => 'с доставкой по Беларуси',
 		'lead'        => 'Уход для лица, тела и волос от проверенных брендов. Заказ онлайн, оплата при получении или картой.',
-		// Телефон, первый блок: короткий подзаголовок и два преимущества под кнопками (значки: наличные, карта).
+		// Телефон, первый блок: короткий подзаголовок.
 		'lead_short'  => 'уход для лица, тела и волос от проверенных брендов',
-		'perks'       => array( 'оплата при получении', 'оплата картой' ),
 		// Волнистые круги: ровно три, цвета — голубой, розовый, зелёный.
 		'circles'     => array( 'доставка по всей Беларуси', 'оплата при получении', 'профессиональные бренды' ),
 		// Бегущая строка на розовой ленте.
@@ -90,19 +89,6 @@ function prof_nh_photo( $photo, $eager ) {
 		return '<div class="ph-photo">' . ( $eager ? prof_nh_scallop( '#FFC6E5' ) : '' ) . $img . '</div>';
 	}
 	return '<div class="ph-photo ph-photo--empty">' . prof_nh_scallop( '#FFC6E5' ) . prof_nh_scallop( '#BEDBED' ) . prof_nh_scallop( '#C2E7C5' ) . '</div>';
-}
-
-/* Два преимущества под кнопками (только телефон). */
-function prof_nh_perks( $perks ) {
-	$icons = array(
-		'<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/>',
-		'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 14.5h3"/>',
-	);
-	$html = '';
-	foreach ( $icons as $i => $icon ) {
-		$html .= '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">' . $icon . '</svg>' . esc_html( $perks[ $i ] ) . '</li>';
-	}
-	return '<ul class="ph-perks">' . $html . '</ul>';
 }
 
 /* Номера товаров: опубликованы, видны в каталоге, в наличии; сначала новые. */
@@ -274,7 +260,7 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-hero h1{margin:0;font-size:clamp(28px,4vw,54px);line-height:1.12;font-weight:400;color:#393939}
 .ph-hero h1 b{font-weight:700}
 .ph-buttons{display:flex;flex-wrap:wrap;gap:12px}
-.ph-perks,.ph-lead-short{display:none}
+.ph-lead-short{display:none}
 .ph-photo{position:relative;min-height:320px;overflow:hidden;background:#E5E5E5}
 .ph-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 .ph-hero .ph-photo:not(.ph-photo--empty){background:none}
@@ -347,13 +333,14 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-split__text{gap:16px;padding:26px 20px}
 .ph-split__text p{font-size:15px}
 .ph-photo{min-height:0;aspect-ratio:1}
-/* Телефон, первый блок: цельный розовый, сверху портрет, под ним текст; низ фото уходит в фон */
-.ph-hero{--ph-pic:366px;position:relative;padding-top:calc(var(--ph-pic)*.805);background:#FFC6E5}
-.ph-hero .ph-photo{position:absolute;inset:0;height:auto;aspect-ratio:auto}
-.ph-hero .ph-photo img{top:calc(var(--ph-pic)*-.035);height:var(--ph-pic);-webkit-mask-image:linear-gradient(#000 79%,transparent 86%);mask-image:linear-gradient(#000 79%,transparent 86%)}
-.ph-hero .ph-photo:not(.ph-photo--empty) svg{width:38%;left:5%;top:calc(var(--ph-pic)*.36);transform:translateY(-50%)}
+/* Телефон, первый блок: цельный розовый, сверху портрет, под ним текст; низ фото уходит в фон.
+   Слои: фон, волнистый круг за головой, портрет, текст. Портрет и круг заданы в % от зоны фото (--ph-pic). */
+.ph-hero{--ph-pic:258px;position:relative;padding-top:calc(var(--ph-pic)*.965);background:#FFC6E5}
+.ph-hero .ph-photo{position:absolute;inset:0 0 auto;height:var(--ph-pic);aspect-ratio:auto}
+.ph-hero .ph-photo img{top:-.8%;height:119%;-webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,.8) 79%,rgba(0,0,0,.25) 82.5%,transparent 85%);mask-image:linear-gradient(#000 74%,rgba(0,0,0,.8) 79%,rgba(0,0,0,.25) 82.5%,transparent 85%)}
+.ph-hero .ph-photo:not(.ph-photo--empty) svg{left:auto;right:0;top:5.5%;width:auto;height:90%;aspect-ratio:1;transform:translateX(10%)}
 .ph-hero .ph-photo:not(.ph-photo--empty) svg path{fill:#fff;fill-opacity:.5}
-.ph-hero .ph-split__text{position:relative;z-index:1;align-items:stretch;justify-content:flex-start;gap:0;padding:0 18px 14px}
+.ph-hero .ph-split__text{position:relative;z-index:1;align-items:stretch;justify-content:flex-start;gap:0;padding:0 18px 20px}
 .ph-hero h1{font-size:clamp(26px,7vw,34px);line-height:1.1}
 .ph-hero .ph-split__text p{margin-top:10px;font-size:15px;line-height:1.35}
 .ph-lead{display:none}
@@ -364,8 +351,6 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-home .ph-hero a.ph-btn--main:hover{border-color:#1F1F1F;background:#1F1F1F;color:#fff}
 .ph-hero .ph-btn--line:hover{background:rgba(255,255,255,.45)}
 .ph-hero .ph-btn:active{transform:scale(.98)}
-.ph-hero .ph-perks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
-.ph-perks li{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.4}
 .ph-about{margin-top:56px}
 .ph-about .ph-photo{order:-1;aspect-ratio:3/2}
 .ph-circles{flex-wrap:wrap;gap:4px 14px}
@@ -457,7 +442,7 @@ add_shortcode( 'prof_new_home', function ( $atts ) {
 	$html .= '<div class="ph-home" data-ajax="' . esc_url( WC_AJAX::get_endpoint( 'add_to_cart' ) ) . '">';
 	$html .= '<section class="ph-wrap ph-split ph-hero"><div class="ph-split__text"><h1><b>' . esc_html( $c['title_bold'] ) . '</b> ' . esc_html( $c['title_rest'] ) . '</h1>'
 		. '<p><span class="ph-lead">' . esc_html( $c['lead'] ) . '</span><span class="ph-lead-short">' . esc_html( $c['lead_short'] ) . '</span></p><div class="ph-buttons"><a class="ph-btn ph-btn--main" href="' . esc_url( $shop ) . '">в каталог</a>'
-		. '<a class="ph-btn ph-btn--line" href="' . esc_url( $sale ) . '">акции</a></div>' . prof_nh_perks( $c['perks'] ) . '</div>' . prof_nh_photo( $atts['photo'], true ) . '</section>';
+		. '<a class="ph-btn ph-btn--line" href="' . esc_url( $sale ) . '">акции</a></div>' . '</div>' . prof_nh_photo( $atts['photo'], true ) . '</section>';
 	$html .= '<section class="ph-wrap ph-section"><ul class="ph-circles">' . $circles . '</ul></section>';
 	$html .= prof_nh_categories( $c['hide_cats'] );
 	$html .= prof_nh_products( $new_ids, 'новинки', 'new', $shop, 'перейти в каталог' );

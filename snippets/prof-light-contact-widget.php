@@ -8,11 +8,12 @@
  *                плитки каналов (Telegram, Viber, Instagram…) и ссылка на ИИ-подбор.
  *                Каналы читаются из таблиц Bit Assist: правки в плагине подхватываются сами (кеш 1 ч).
  *                Запросов к серверу нет совсем — ни при загрузке, ни при нажатии.
+ *                На телефоне (до 767px) кнопка — круглая иконка 54px без подписи (подпись — в aria-label).
  * Проверка:      ?prof_ba=1 — показать оригинальный Bit Assist.
  * Откат:         Выключить сниппет. Прежний вид — backup/2026-11-27/snippet_134_before_redesign.php.
  * Где проверено: новая версия на копии пока не проверена.
  * Источник:      копия dev.profcosmetica.by; изменены только шрифт (Manrope) и цвета (docs/design.md).
- * Обновлён:      2026-12-28
+ * Обновлён:      2026-12-29
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -125,7 +126,7 @@ add_action( 'wp_footer', function () {
         </div>
         <a class="prof-lcw-ai" href="<?php echo esc_url( $ai_url ); ?>"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg><span>Или подобрать с ИИ-консультантом</span><b aria-hidden="true">→</b></a>
     </div>
-    <button type="button" class="prof-lcw-btn" aria-expanded="false" aria-controls="prof-lcw-card">
+    <button type="button" class="prof-lcw-btn" aria-label="Помощь с подбором" aria-expanded="false" aria-controls="prof-lcw-card">
         <span class="prof-lcw-bi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#393939" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg><i></i></span>
         <span class="prof-lcw-bt">Помощь<br>с подбором</span>
     </button>
@@ -163,7 +164,7 @@ add_action( 'wp_footer', function () {
 .prof-lcw-ai{display:flex;align-items:center;gap:8px;margin-top:12px;padding:11px 12px;border-radius:14px;background:#393939;color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:600}
 .prof-lcw-ai span{flex:1}
 .prof-lcw-ai svg{color:#F792C3}
-@media (max-width:767px){.prof-lcw-btn{height:42px;padding:0 13px 0 4px;font-size:11.5px;gap:7px}.prof-lcw-bi{width:34px;height:34px}.prof-lcw-no-m{display:none!important}}
+@media (max-width:767px){.prof-lcw-btn{width:54px;height:54px;justify-content:center;padding:0}.prof-lcw-bt{display:none}.prof-lcw-bi{width:40px;height:40px;background:none}.prof-lcw-bi svg{width:24px;height:24px}.prof-lcw-no-m{display:none!important}}
 @media (min-width:768px){.prof-lcw-no-d{display:none!important}}
 </style>
 <script>
