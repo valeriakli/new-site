@@ -325,10 +325,12 @@ body:has(.ph-home) #main .hero-section{display:none}
 .ph-split__text{gap:16px;padding:26px 20px}
 .ph-split__text p{font-size:15px}
 .ph-photo{min-height:0;aspect-ratio:1}
-/* Телефон: портрет на сплошном розовом фоне, без круга */
-.ph-hero .ph-photo:not(.ph-photo--empty){aspect-ratio:auto;height:340px;background:#FFC6E5}
+/* Телефон: портрет — фон блока, текст — в белой карточке поверх; низ фото плавно уходит в розовый */
+.ph-hero{position:relative;padding:296px 12px 12px;background:#FFC6E5}
+.ph-hero .ph-split__text{position:relative;z-index:1;padding:22px 18px;border-radius:14px;background:#fff}
+.ph-hero .ph-photo{position:absolute;inset:0 0 auto;height:360px;aspect-ratio:auto}
 .ph-hero .ph-photo:not(.ph-photo--empty) svg{display:none}
-.ph-hero .ph-photo img{top:4%;height:114%}
+.ph-hero .ph-photo img{top:10px;height:345px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .ph-about{margin-top:56px}
 .ph-about .ph-photo{order:-1;aspect-ratio:3/2}
 .ph-circles{flex-wrap:wrap;gap:4px 14px}
